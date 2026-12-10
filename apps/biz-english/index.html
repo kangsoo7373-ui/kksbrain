@@ -603,16 +603,32 @@ function mark(id){nowId=id;document.querySelectorAll('.ln').forEach(e=>e.classLi
 function say(items){
   if(T){const lines=items.map(x=>{const o={text:String(x.text).slice(0,2000),voice:x.v||'rounded',language:'en',rate:pref.rate};if(x.id)o.id=String(x.id);return o});
     const g=++wsGen;let heard=false;const off=T.onState?T.onState(({state})=>{if(state==='speaking')heard=true}):null;
-    setTimeout(()=>{if(typeof off==='function')off();if(g===wsGen&&!heard){try{T.stop()}catch(_){}T=null;const vm=document.getElementById('vm');if(vm)vm.textContent='🔊 '+voiceMode();webSay(items)}},4500);
+    setTimeout(()=>{if(typeof off==='function')off();if(g===wsGen&&!heard){try{T.stop()}catch(_){}T=null;const vm=document.getElementById('vm');if(vm)vm.textContent='🔊 '+voiceMode();localSay(items)}},4500);
     T.speak(lines).catch(e=>{if(g!==wsGen)return;const c=e&&e.code;if(c==='viewer_stopped'||c==='stopped'||c==='aborted')return;
       if(c==='busy'){toast('받아쓰기(마이크) 중에는 음성이 나오지 않아요. 마이크를 끄고 다시 눌러 주세요.');return}
       if(c==='rate_limited'){toast('음성 요청이 많아요. 잠시 뒤 다시 눌러 주세요.');return}
-      toast('Claude 음성을 재생하지 못해 브라우저 음성으로 읽어요'+(c?' ('+c+')':'')+'.');webSay(items)});return}
-  webSay(items)}
+      localSay(items)});return}
+  localSay(items)}
 let wsGen=0,wsUnlocked=false;
+/* recorded voice files (audio/<fnv>.mp3) for every fixed sentence: plays on phones where speech synthesis is blocked */
+const AUD=new Set('00531004 01213708 023d6a62 02cf691d 03e777c0 04f92e51 0503511a 0505dcce 05bc7c57 0601c25f 06919741 069a955a 084f1db8 086de4aa 0884d3e5 0a783244 0ac3958a 0b006a14 0b0177fe 0bc61abc 0dd720cd 0de8e862 0e7f9216 0e8186fa 0f0066c4 120b3c66 123b4c3a 12818917 131d4727 132d89cd 135f962e 14077afa 149a35d1 14e65984 160be1e6 1694a5ee 16af9172 16f9533d 18410021 1855ad8d 191b7e7c 1939ef3e 194befd0 19767865 1afb1fac 1b4f1b7e 1b6855a1 1b990473 1bcc3b6e 1c97c57c 1e57f057 214f0ae9 21a60a9c 223b2ce9 223f292f 22a9defc 22e3612e 2332c04b 23d25b45 2426a10f 245faadd 24805a67 24bb9b36 2542b9ec 25923273 25c54fc2 26ecbbe7 271b3d26 27f94cd2 299370cb 29983a66 2b9dcfde 2bdc2960 2c52ae07 2c570078 2c91e90d 2cd62741 2d4773ed 2dfdd326 2e3eacec 2e4d23c1 2e60ab9e 2f8d265a 2fdf6b56 308a92d1 3189f873 31a0926f 32220a7a 335eb9a8 356d48f6 35949cf2 3680bdd8 36acb412 371f8de9 380fced6 390ad698 39162ab8 39a6efd8 39c6aa31 3ac53674 3ad564f8 3ae8b931 3c275d9f 3c31c945 3c432545 3c847e72 3d7a89d5 3e4e5402 3e82fe09 3fea3885 407b8fa6 411247e4 412d6ab3 415265fa 42eb7609 43194439 43ed253d 441dfa1f 44ecdb13 45fa6a9b 49b59927 49b738ab 4a202966 4a7705df 4afd1f9d 4b361631 4b4b0a0c 4b6d34c7 4c195e24 4c1a58f6 4e6c1525 4e9089f2 4ed95817 4fd70b12 5064dc95 514993f9 514beca9 51bd1474 534395c9 5419bc8b 54540a1b 54d0cc69 55468692 56de5d9b 588b9abb 596e8a78 5b1526f1 5db8b14c 5e8f4e77 5eeb797c 61fa30bf 6269242b 62b06245 62f86bc7 63f14e9c 644e2cb1 651cacf7 6656eaf2 66878f43 676027c9 677752f6 6ab0e397 6b574ed5 6bc10522 6cdc0b0f 6f127ea9 70505ec7 7131640d 736cfa51 749c0fdc 757b5c06 76fd791a 77885bf0 7935455f 7b88417b 7c6f7fb3 7cd6a7a4 7d63c5fe 7d68df11 7da2b1fa 7e519431 7f2ecc6e 7fa14a00 80c449f6 8102b572 81e9a3ce 8233b032 82b69183 84178128 84c820c7 85099adb 87076517 890c8610 8bc199c7 8bfc4670 8c667454 8dae6ac2 8e1b0931 8fc1a3d5 8fc1f26a 905e7f57 914d16fa 918b0df8 91ca3126 92f05844 942dc4f5 94a91b5f 94e4e998 96d952a5 976016cb 9813ec1a 982d29db 9b35f758 9b8ab92c 9ba25b67 9ba96371 9c0523f0 9d70d3ed 9e0f0f09 9f9ddf8a a02db072 a0e583f2 a11904b6 a160c39c a1eaae12 a23b9430 a2470e74 a26f5541 a32a739b a4236555 a485ada4 a4a22db7 a5344cfd a5c57eae a6143e54 a85bf529 a976fef8 aa15e4ce ab4a4d03 ac37f7d0 acc438e2 ad9c6da6 adba2b46 ae64fdaf aead2f6c aecf6974 af99cae1 b16e4891 b215ff63 b34fa8d8 b3681bd0 b3b9cdfd b41b76ba b41e2d0f b46c0ed2 b70fc9d4 b7af0c71 b7c23e4f b7c7031b b85a191a b86d3ff0 b91ca6e1 bce5b53d bda3a8f7 be0f73c7 beac817e bf739195 c0a95235 c0e2f364 c0e49b87 c11bd4b5 c12b41c9 c257bcdb c2eb100e c30807ab c30e368f c32eba9a c36e4201 c3ab315a c4c65aee c4f667ef c58fb57d c5e9c4d9 c5f90c66 c6200dd5 c77bb7b7 c7d5ead9 c8a46853 c8c77c54 c9aaf61b ca8ede61 ca9c1b66 cb8a219b ccf057de cd93bc49 cdd7fc6f ceab979d cf2d8396 cf7f82d0 cfdd1903 d1a13dca d2185d50 d2d79b59 d50aa20f d658896d d6698635 d6a2b8a5 d73331b2 d76cb94c d81b1c2c d81c6d3a d951b2e9 dc3c6952 dc4a4c25 dd036ca5 dde179e6 dea4a2b1 ded5c0de df81ecde dff35a91 e00a664a e09b02cd e1098b11 e11027f7 e1a23524 e4bf3da2 e8a5830d e8b662e4 e8e5558a e9032120 ea49b943 ea54d314 eacde5ec edc1b6d4 edd280d3 ef052a70 ef28d026 ef79d559 f0057b07 f0241be2 f0531e2f f48346b2 f5531f6e f55c8aae f5a34fc4 f7823964 f95df613 f96b3f8a f9b33a5a fa722c01 faa5887f fc006db2 fc12103c fe7c0d7d ff4a970b'.split(' '));
+function fnv(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+const hasAud=t=>AUD.has(fnv(String(t)));
+let audEl=null;
+function audio(){if(!audEl){audEl=new Audio();audEl.preload='auto';audEl.setAttribute('playsinline','')}return audEl}
+function localSay(items){if(items.length&&items.every(x=>hasAud(x.text)))fileSay(items);else webSay(items)}
+function fileSay(items){const gen=++wsGen;if(window.speechSynthesis)speechSynthesis.cancel();const a=audio();let i=0;
+  const next=()=>{if(gen!==wsGen)return;if(i>=items.length){mark(null);return}const x=items[i++];
+    a.onended=()=>setTimeout(next,150);a.onerror=()=>setTimeout(next,50);
+    a.muted=false;a.src='audio/'+fnv(String(x.text))+'.mp3';a.playbackRate=pref.rate;a.defaultPlaybackRate=pref.rate;mark(x.id||null);
+    const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(gen!==wsGen)return;if(e&&e.name==='NotAllowedError')toast('휴대폰이 소리 재생을 막았어요. ▶를 한 번 더 눌러 주세요.');else if(e&&e.name!=='AbortError')setTimeout(next,50)})};
+  next()}
 function enVoice(){const ss=window.speechSynthesis;if(!ss)return null;const vs=ss.getVoices()||[];const en=vs.filter(v=>/^en([-_]|$)/i.test(v.lang));
   return en.find(v=>/en[-_]US/i.test(v.lang)&&v.localService)||en.find(v=>/en[-_]US/i.test(v.lang))||en.find(v=>/en[-_](GB|IN|AU)/i.test(v.lang))||en[0]||null}
 /* mobile: iOS needs one utterance started inside a touch before any later one plays */
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function audUnlock(){if(audio()._ok)return;const a=audio();a._ok=true;try{a.muted=true;a.src=SILENT;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false;a._ok=false})}catch(e){a.muted=false}}
+['touchend','pointerup','click'].forEach(ev=>document.addEventListener(ev,()=>{if(!audEl||!audEl._ok)audUnlock()},{capture:true,passive:true}));
 function wsUnlock(){if(wsUnlocked||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined')return;wsUnlocked=true;
   try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
 ['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,wsUnlock,{capture:true,passive:true}));
@@ -634,8 +650,8 @@ function webSay(items){
   setTimeout(()=>{if(gen===wsGen&&!started&&!ss.speaking)toast('소리가 안 나면: ① 무음 모드(아이폰 옆 스위치) 끄기 ② 미디어 음량 올리기 ③ 한 번 더 ▶ 누르기. 그래도 안 되면 앱 대신 사파리·크롬에서 claude.ai로 열어 주세요.')},3500);
 }
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
-function voiceMode(){return T?'Claude 음성':(window.speechSynthesis?'브라우저 음성':'음성 없음')}
-function hush(){wsGen++;if(T)T.stop();if(window.speechSynthesis)speechSynthesis.cancel();mark(null)}
+function voiceMode(){return T?'Claude 음성':'녹음 음성'}
+function hush(){wsGen++;if(audEl){audEl.pause();audEl.onended=null}if(T)T.stop();if(window.speechSynthesis)speechSynthesis.cancel();mark(null)}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14231c;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.2)';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',6000)}
 const clean=s=>s.replace(/~/g,'something');
 
@@ -723,7 +739,7 @@ $('#panel').addEventListener('click',e=>{const t=e.target,l=cur;
   if(t.id==='go')rpStart();if(t.id==='send')rpSend();if(t.id==='ev')rpEval();if(t.id==='hint')rpHint();if(t.id==='mic')mic();
   if(t.id==='au'){pref.auto=!pref.auto;savePref();t.classList.toggle('on',pref.auto)}
 });
-$('#panel').addEventListener('change',e=>{if(e.target.id==='rt'){pref.rate=+e.target.value;savePref();if(T)T.setRate(pref.rate)}});
+$('#panel').addEventListener('change',e=>{if(e.target.id==='rt'){pref.rate=+e.target.value;savePref();if(T)T.setRate(pref.rate);if(audEl)audEl.playbackRate=pref.rate}});
 $('#panel').addEventListener('keydown',e=>{if(e.target.id==='inp'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();rpSend()}});
 document.addEventListener('click',e=>{const ps=e.target.closest('[data-play]');if(ps)say([{text:ps.dataset.play,v:ps.dataset.v||'rounded'}])});
 
