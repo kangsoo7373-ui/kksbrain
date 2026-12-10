@@ -914,7 +914,9 @@ function watchNotes(){if(!M||nlUn)return;
 const evStart=x=>(x.start&&(x.start.dateTime||x.start.date))||'';
 const evWho=x=>(x.attendees||[]).filter(a=>!a.self).map(a=>a.displayName||a.email).filter(Boolean).join(', ');
 function fmtWhen(x){const s=evStart(x);if(!s)return'';if(s.length<=10)return s+' 종일';const d=new Date(s);return isNaN(d)?s:`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
-function renderSched(){
+let linked=localStorage.getItem('hbi-link')==='1';
+function startLink(){if(!M||!linked)return;if(!calUn)watchCal();watchNotes()}
+function renderSched(){startLink();
   $('#other').innerHTML=`<div class="sched">
   <div class="card"><h2>내 일정</h2><p class="en">Google 캘린더 일정을 불러옵니다. 회의 전에는 "준비", 회의 후에는 "회의록"을 누르세요.</p>
    <div class="pills" style="margin-top:14px"><button data-cr="next" class="${calRange==='next'?'on':''}">앞으로 2주</button><button data-cr="past" class="${calRange==='past'?'on':''}">지난 2주</button><button id="calRe">새로고침</button></div>
@@ -925,6 +927,7 @@ function renderSched(){
 }
 function calList(){const b=$('#calList');if(!b)return;
   if(!M){b.innerHTML='<p class="empty">이 화면에서는 커넥터 연동을 쓸 수 없어요. claude.ai에서 열면 Google 캘린더가 연결됩니다. 오른쪽 회의 기록은 직접 입력해서 쓸 수 있어요.</p>';return}
+  if(!linked){b.innerHTML='<p class="empty">Google 캘린더와 Notion을 연결하면 일정과 회의록이 여기에 보여요. 버튼을 누르면 접근 허용 창이 뜹니다.</p><button class="b s p" id="linkGo">Google 캘린더·Notion 연결하기</button>';return}
   if(cal.err&&!cal.ev){b.innerHTML=`<p class="empty">${esc(errMsg(cal.err,GC))}</p><button class="b s" id="calRe2">다시 시도</button>`;return}
   if(!cal.ev){b.innerHTML='<p class="empty">일정을 불러오는 중…</p>';return}
   b.innerHTML=(cal.ev.length?cal.ev.map((x,i)=>`<div class="evt ${sel&&sel.id===x.id?'on':''}"><div><div class="t">${esc(x.summary||'(제목 없음)')}</div><div class="k">${esc(fmtWhen(x))}${x.location?' · '+esc(x.location):''}${evWho(x)?' · '+esc(evWho(x)):''}</div></div>
@@ -932,6 +935,7 @@ function calList(){const b=$('#calList');if(!b)return;
    (cal.err?`<p class="note">${esc(errMsg(cal.err,GC))} (마지막으로 불러온 목록 표시 중)</p>`:'')+(cal.at?`<p class="note">불러온 시각 ${esc(new Date(cal.at).toLocaleTimeString())}</p>`:'');
 }
 function noteList(){const b=$('#nList');if(!b)return;
+  if(M&&!linked){b.innerHTML='<p class="empty">위의 "연결하기"를 누르면 Notion "HBI 회의록·회고"의 최근 기록이 보여요.</p>';return}
   if(!M){b.innerHTML='<p class="empty">claude.ai에서 열면 Notion "HBI 회의록·회고" 데이터베이스의 최근 기록이 여기에 보입니다.</p>';return}
   if(nl.err&&!nl.rows){b.innerHTML=`<p class="empty">${esc(errMsg(nl.err,NO))}</p>`;return}
   if(!nl.rows){b.innerHTML='<p class="empty">불러오는 중…</p>';return}
@@ -1007,8 +1011,9 @@ async function addActs(){if(!M||!mout||wbusy)return;const acts=(mout.actions||[]
   wmsg=`액션 ${ok}건을 캘린더에 등록했어요.`+(fail?' 중단됨: '+fail:'');wbusy=false;M.invalidate(GC).catch(()=>{});if(sec==='schedule')recCard()}
 let rmB='';
 $('#other').addEventListener('click',e=>{if(sec!=='schedule')return;const t=e.target;
-  const cr=t.closest('[data-cr]');if(cr){calRange=cr.dataset.cr;document.querySelectorAll('[data-cr]').forEach(b=>b.classList.toggle('on',b===cr));watchCal();calList();return}
-  if(t.id==='calRe'||t.id==='calRe2'){if(M)M.invalidate(GC,'list_events').catch(()=>{});watchCal();calList();return}
+  const cr=t.closest('[data-cr]');if(cr){calRange=cr.dataset.cr;document.querySelectorAll('[data-cr]').forEach(b=>b.classList.toggle('on',b===cr));if(linked)watchCal();calList();return}
+  if(t.id==='linkGo'){linked=true;localStorage.setItem('hbi-link','1');startLink();calList();noteList();return}
+  if(t.id==='calRe'||t.id==='calRe2'){if(!linked)return;if(M)M.invalidate(GC,'list_events').catch(()=>{});watchCal();calList();return}
   const pp=t.closest('[data-prep]');if(pp){pick(+pp.dataset.prep,'prep');return}
   const rr=t.closest('[data-rec]');if(rr){pick(+rr.dataset.rec,'rec');return}
   if(t.id==='mRun')runMin();if(t.id==='nSave')saveNotion();if(t.id==='calLink')linkCal();if(t.id==='calAct')addActs();
@@ -1028,7 +1033,7 @@ render();
 cu('tts').then(t=>{if(!t)return;T=t;T.onLine(({id})=>mark(id||null));T.onState(({state})=>{if(state==='idle')mark(null)})});
 cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe();if(sec==='schedule')recCard()});
 cu('dictation').then(d=>{D=d;if(D)micInit();if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='schedule')recCard()});
-cu('mcp').then(m=>{M=m;if(M){watchCal();watchNotes()}if(sec==='schedule')renderSched()});
+cu('mcp').then(m=>{M=m;if(sec==='schedule')renderSched()});
 }
 </script>
 </body>
