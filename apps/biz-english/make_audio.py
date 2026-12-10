@@ -1,6 +1,8 @@
 # Regenerates audio/*.mp3 from the app's sentences. Needs texts.json (extracted from index.html) and the edge-tts package.
 import asyncio,json,os,edge_tts
-T=json.load(open('texts.json'))
+import sys
+HERE=os.path.dirname(os.path.abspath(__file__))
+T=json.load(open(os.path.join(HERE,'texts.json')))
 F={'Nasrin','Shirin','Farzana'};
 def voice(r):
     if r=='me':return 'en-US-GuyNeural'
@@ -15,7 +17,7 @@ def fnv(s):
 seen={}
 for t in T:
     seen.setdefault(t['text'],voice(t['role']))
-OUT='/home/user/kksbrain/apps/biz-english/audio'
+OUT=os.path.join(HERE,'audio')
 P=os.environ.get('HTTPS_PROXY')
 sem=asyncio.Semaphore(6);fails=[]
 async def one(text,v):
@@ -34,5 +36,5 @@ async def main():
 asyncio.run(main())
 hs=sorted(fnv(t) for t in seen)
 assert len(set(hs))==len(hs),'hash collision'
-json.dump(hs,open('hashes.json','w'))
+json.dump(hs,open(os.path.join(HERE,'hashes.json'),'w'))
 print('done',len(seen),'fails',len(fails),fails[:3])

@@ -697,6 +697,11 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('.stop');if(g&&(e.ke
 
 
 /* ================= ACADEMY HOME ================= */
+/* UPDATES: newest first. The weekly update task adds one entry per run: {d:'YYYY-MM-DD',t:'title',x:'what changed'} */
+const UPDATES=[
+ {d:'2026-12-10',t:'한백투자아카데미 개편',x:'아카데미 홈, 4개 학기 과정, 수료증 추가. 모든 대화에 녹음 음성(355문장) 적용. 배당 송금 은행으로 AB Bank(AD 지점) 반영.'},
+ {d:'2026-12-10',t:'일정·회의록 연동',x:'Google 캘린더 회의 준비 → Claude 회의록·회고 → Notion "HBI 회의록·회고" 저장.'},
+ {d:'2026-12-09',t:'방글라데시 과정 v2',x:'15개 회화 레슨, 회의 영어, 필수 단어, 방글라데시 지식 10개 항목, AI 업무 도구.'}];
 const TERMS=[
  {no:'1학기',t:'현지 적응',d:'첫 출근, 스몰토크, 채용 면접, 업무 지시',lv:[0,1]},
  {no:'2학기',t:'현장 운영',d:'공장 안전 점검, 생산 지연, 임금·초과근무',lv:[2]},
@@ -722,6 +727,8 @@ function renderHome(){
    <div class="term"><span class="no">교양</span><h3>AI 업무 도구</h3><p>리포트·번역·회의 정리에 바로 쓰는 AI 도구와 실습 레시피</p><div class="meta"><span></span><a class="b s" href="#ai-tools">열기</a></div></div>
    <div class="term"><span class="no">실무</span><h3>일정·회의록</h3><p>Google 캘린더 회의 준비 → Claude 회의록·회고 → Notion 저장</p><div class="meta"><span></span><a class="b s" href="#schedule">열기</a></div></div>
   </div></div>
+  <div class="noprint"><h2>업데이트 소식 <span class="note" style="font-weight:400;font-size:14px">매주 월요일 자동 업데이트 · 최근 ${esc(UPDATES[0].d)}</span></h2>
+   <div class="card">${UPDATES.slice(0,6).map(u=>`<div class="act" style="display:block"><b>${esc(u.t)}</b> <span class="note" style="margin:0">${esc(u.d)}</span><div class="en" style="margin-top:2px">${esc(u.x)}</div></div>`).join('')}</div></div>
   <div class="printme"><h2 class="noprint">수료증</h2>
    <div class="cert ${allC?'':'locked'}">${LOGO_SVG.replace('class="logo"','class="logo"')}
     <div class="sub">HBI ACADEMY · CERTIFICATE OF COMPLETION</div><h2>수 료 증</h2>
