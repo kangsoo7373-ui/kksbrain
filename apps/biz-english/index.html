@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비즈니스 영어 회화 코스</title>
+<meta name="claude:search" content="A business English conversation course app for Korean professionals, from basics to advanced investor pitches, in six levels and twelve lessons. Learners listen to dialogues read aloud, shadow key expressions, then role-play live with Claude as a business partner and get Korean feedback and a score. A route map across the top tracks progress from first meetings to negotiation and board presentations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging coach: clear, businesslike, never childish.
+   IDEA: a flight route from Seoul to São Paulo and Jakarta; each level is a stop on the way to the investor meeting.
+   PICTURE: the route map across the top, stops filling in as lessons are done; below it the working lesson.
+   COLOUR and TYPE: pale pink ground, ink, teal for "you", claret for the partner; Libre Franklin 800 and 400.
+   LAYOUT: map band, then the lesson list beside the lesson panel; stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#6b5a55,#b9a69f);--card:light-dark(#fff,#2a201b);--line:light-dark(#efc9bf,#45352e);--teal:light-dark(#0d7680,#5cc0c8);--cla:light-dark(#990f3d,#ef6a92);--soft:light-dark(#fff4f1,#231a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:17px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+.top p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.pct{font-size:15px;color:var(--mute)}.pct b{font-size:28px;color:var(--teal)}
+.fig{position:relative;height:150px;max-width:1240px;margin:18px auto 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .stop{cursor:pointer}
+main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 56px}
+nav{align-self:start;position:sticky;top:12px;background:var(--card);border-radius:14px;padding:10px;max-height:calc(100vh - 24px);overflow:auto}
+.lv{font-size:13px;color:var(--mute);padding:10px 10px 4px;font-weight:600}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:44px}
+nav button:hover{background:var(--soft)}nav button.on{background:var(--teal);color:#fff}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:12px}
+.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}nav .on .dot{border-color:#fff}
+.panel{background:var(--card);border-radius:16px;padding:clamp(18px,3vw,34px)}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--cla);margin-bottom:8px}
+.en{color:var(--mute);margin:6px 0 0}.scene{background:var(--soft);border-radius:10px;padding:12px 14px;margin:16px 0 0}
+.tabs{display:flex;gap:6px;margin:22px 0 18px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;font:inherit;font-weight:600;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;flex:none}
+.tabs button.on{color:var(--ink);border-color:var(--cla)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.b{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.b.p{background:var(--ink);color:var(--bg)}.b:disabled{opacity:.45;cursor:default}
+.b.on{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.ln{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:8px;align-items:start}
+.ln.now{background:var(--soft)}
+.who{font-size:13px;font-weight:800;padding-top:3px}.A .who{color:var(--teal)}.B .who{color:var(--cla)}
+.t{font-size:17px}.k{color:var(--mute);font-size:15px}
+.hid .t{filter:blur(6px);cursor:pointer;user-select:none}
+.ic{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer;font-size:15px}
+.ic:hover{background:var(--line)}
+.kx{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:center}
+.kx .t{font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+.roles div{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}.roles b{display:block;font-size:13px}
+.log{display:flex;flex-direction:column;gap:12px;min-height:200px;max-height:480px;overflow:auto;padding:4px 2px 12px}
+.msg{max-width:86%;border-radius:14px;padding:10px 14px}
+.msg.ai{background:var(--soft);border-left:4px solid var(--cla)}
+.msg.me{align-self:end;background:var(--teal);color:#fff}
+.msg .k{font-size:14px;margin-top:4px}.fb{align-self:end;max-width:86%;font-size:14px;background:var(--card);border:1px dashed var(--teal);border-radius:12px;padding:8px 12px}
+.fb b{color:var(--teal)}
+.row{display:flex;gap:8px;align-items:end;margin-top:8px}
+textarea{flex:1;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);resize:vertical;min-height:56px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.ev{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:14px}
+.ev .sc{font-size:44px;font-weight:800;color:var(--teal);line-height:1}
+.ev ul{margin:6px 0 10px;padding-left:20px}
+.empty{color:var(--mute);padding:24px 4px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;padding:8px}nav .lv{display:none}nav button{flex:none;width:auto;white-space:nowrap}}
+@media(max-width:600px){.ln{grid-template-columns:minmax(0,1fr) 44px}.ln .who{grid-column:1/-1;padding:0}.msg,.fb{max-width:96%}}
+@media(prefers-reduced-motion:no-preference){.ln,.msg{transition:background .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>비즈니스 영어 회화 코스</h1>
+      <p>듣고 → 따라 말하고 → Claude와 실전 롤플레이. 첫 인사부터 사장단·투자자 앞 발표까지 6단계 12레슨.</p>
+    </div>
+    <div class="pct" id="pct"></div>
+  </div>
+  <div class="fig" id="map" aria-label="레벨 진행 지도"><svg id="mapsvg"></svg></div>
+</header>
+<main>
+  <nav id="nav" aria-label="레슨 목록"></nav>
+  <section class="panel" id="panel"></section>
+</main>
+<script>
+{
+const LV=[
+ {n:'기초',e:'Foundations',g:'very simple, short sentences (CEFR A2)',c:'Seoul'},
+ {n:'초급',e:'Calls & Scheduling',g:'simple everyday business English (B1)',c:'Phone'},
+ {n:'중급',e:'Meetings',g:'clear meeting English (B1+)',c:'Meeting'},
+ {n:'중상급',e:'Presenting',g:'professional presentation English (B2)',c:'Present'},
+ {n:'고급',e:'Negotiation',g:'nuanced negotiation English (C1)',c:'Negotiate'},
+ {n:'심화',e:'Investor Pitch',g:'executive-level, precise English (C1–C2)',c:'Pitch'}];
+const ME='Jay Kim, a manager on the overseas investment team of a Korean company';
+const L=[
+{lv:0,t:'컨퍼런스 첫 인사',en:'Meeting someone at a conference',who:'Ana',ai:'Ana Silva, investment director at a São Paulo fund, meeting the learner at a conference in Seoul',
+scene:'서울의 투자 컨퍼런스. 커피 브레이크에 브라질 펀드의 투자 디렉터에게 먼저 말을 겁니다.',
+goal:'자기소개를 하고, 상대 회사를 파악하고, 이번 주 커피 미팅 약속까지 잡기',
+d:`A|Hi, I don't think we've met. I'm Jay Kim from the overseas investment team.|안녕하세요, 처음 뵙는 것 같네요. 해외투자팀 제이 김입니다.
+B|Nice to meet you, Jay. I'm Ana Silva. I lead investments at a fund in São Paulo.|반가워요, 제이. 아나 실바예요. 상파울루의 한 펀드에서 투자를 총괄해요.
+A|Great to meet you, Ana. What brings you to Seoul?|만나서 반가워요, 아나. 서울에는 어쩐 일로 오셨어요?
+B|We're looking for Asian partners for logistics projects in Brazil.|브라질 물류 프로젝트에 함께할 아시아 파트너를 찾고 있어요.
+A|That's interesting. We're actually exploring opportunities in Brazil too.|흥미롭네요. 저희도 사실 브라질에서 기회를 찾고 있어요.
+B|Really? Then we should talk more. Here's my card.|정말요? 그럼 더 얘기해 봐야겠네요. 제 명함이에요.
+A|Thank you. Here's mine. Could we grab a coffee later this week?|감사합니다. 제 명함입니다. 이번 주에 커피 한잔 하실 수 있을까요?
+B|I'd love that. Let's keep in touch.|좋아요. 계속 연락해요.`,
+k:`I don't think we've met.|처음 뵙는 것 같네요 (먼저 말 거는 정석)
+What brings you to Seoul?|서울엔 어쩐 일로 오셨어요?
+We're exploring opportunities in Brazil.|브라질에서 기회를 모색 중입니다
+Could we grab a coffee later this week?|이번 주에 커피 한잔 할 수 있을까요?
+Let's keep in touch.|계속 연락해요`},
+{lv:0,t:'회의 전 스몰토크',en:'Small talk before a meeting',who:'Budi',ai:'Budi Wijaya, a partner from Jakarta visiting the learner\'s Seoul office',
+scene:'인도네시아 파트너가 서울 사무실을 방문했습니다. 회의 전 5분, 분위기를 부드럽게 만듭니다.',
+goal:'손님을 맞이하고 여행·음식 이야기로 세 번 이상 대화를 이어간 뒤 회의로 자연스럽게 넘어가기',
+d:`B|Good morning, Jay. Thanks for having me.|안녕하세요, 제이. 초대해 주셔서 감사해요.
+A|Good morning, Budi. Welcome to Seoul! How was your flight?|안녕하세요, 부디. 서울에 오신 걸 환영해요! 비행은 어떠셨어요?
+B|A bit long, but I slept most of the way.|좀 길었지만 거의 내내 잤어요.
+A|Glad to hear that. Is this your first time in Korea?|다행이네요. 한국은 처음이세요?
+B|It's my second time. I came for a conference two years ago.|두 번째예요. 2년 전에 컨퍼런스 때문에 왔었어요.
+A|Have you had a chance to try Korean food yet?|한국 음식은 드셔 보셨어요?
+B|Not yet on this trip. Any recommendations?|이번엔 아직이요. 추천해 주실 게 있나요?
+A|You should try galbi. I know a great place nearby. Shall we grab a coffee and get started?|갈비 꼭 드셔 보세요. 근처에 좋은 곳을 알아요. 커피 한잔 하고 시작할까요?`,
+k:`Thanks for having me.|초대해 주셔서 감사합니다 (손님 입장)
+How was your flight?|비행은 어떠셨어요?
+Have you had a chance to try ~?|~해 볼 기회가 있으셨어요?
+Any recommendations?|추천해 주실 게 있나요?
+Shall we get started?|시작할까요? (스몰토크 → 본론 전환)`},
+{lv:1,t:'화상회의 일정 잡기',en:'Scheduling a video call',who:'Carla',ai:'Carla, executive assistant to Ms. Silva (CFO) in São Paulo; São Paulo is 12 hours behind Seoul',
+scene:'상파울루 CFO의 비서에게 전화해 화상회의를 잡습니다. 서울이 12시간 빠릅니다.',
+goal:'시차를 계산해 날짜와 시간을 확정하고, 회의 링크와 안건까지 요청하기',
+d:`A|Hi Carla, this is Jay Kim from Seoul. I'm calling to set up a video call with Ms. Silva.|안녕하세요 카를라, 서울의 제이 김입니다. 실바 이사님과 화상회의를 잡으려고 전화드렸어요.
+B|Hi Jay. Sure. What's the call about?|안녕하세요, 제이. 네, 어떤 건으로요?
+A|We'd like to discuss a possible joint investment in Brazil. Thirty minutes should be enough.|브라질 공동투자 가능성을 논의하고 싶어요. 30분이면 충분할 것 같습니다.
+B|She's quite busy this week. Would early evening work, São Paulo time?|이번 주엔 꽤 바쁘세요. 상파울루 시간으로 이른 저녁도 괜찮으세요?
+A|Could we do Tuesday at 8 p.m. your time? That's 8 a.m. Wednesday in Seoul.|그쪽 시간 화요일 저녁 8시는 어떨까요? 서울로는 수요일 오전 8시예요.
+B|Yes, that works. I'll send a calendar invite.|네, 좋아요. 일정 초대를 보내 드릴게요.
+A|Perfect. Could you include the meeting link and a short agenda?|완벽해요. 회의 링크와 간단한 안건도 넣어 주시겠어요?
+B|Of course. Anything you'd like me to add to the agenda?|물론이죠. 안건에 추가하고 싶은 게 있으세요?
+A|Please add "market overview" and "next steps." Thanks, Carla.|'시장 개요'와 '다음 단계'를 넣어 주세요. 고마워요, 카를라.`,
+k:`I'm calling to set up a call with ~.|~와 통화(회의)를 잡으려고 전화드렸어요
+Thirty minutes should be enough.|30분이면 충분할 거예요
+Could we do Tuesday at 8 p.m. your time?|그쪽 시간 화요일 저녁 8시 괜찮을까요?
+That's 8 a.m. Wednesday in Seoul.|서울로는 수요일 오전 8시입니다
+I'll send a calendar invite.|일정 초대 보내 드릴게요`},
+{lv:1,t:'자료 요청 후속 전화',en:'Following up by phone',who:'Budi',ai:'Budi Wijaya, Jakarta partner who has not yet sent three years of financial statements the learner requested by email',
+scene:'월요일에 보낸 재무제표 요청 메일에 답이 없습니다. 내부 심사가 금요일이라 전화로 확인합니다.',
+goal:'지연된 자료를 정중하지만 분명하게 재촉하고, 새 마감일을 확정하기',
+d:`A|Hi Budi, it's Jay. Do you have a minute?|안녕하세요 부디, 제이예요. 잠깐 통화 괜찮으세요?
+B|Sure, Jay. What's up?|그럼요, 제이. 무슨 일이에요?
+A|I'm just following up on the email I sent on Monday about the financial statements.|월요일에 보낸 재무제표 관련 메일 건으로 다시 연락드렸어요.
+B|Ah, sorry. I've been swamped this week. I haven't had a chance to reply.|아, 미안해요. 이번 주에 정신이 없어서 답장을 못 했어요.
+A|No problem. We need the last three years of statements by Friday for our internal review.|괜찮아요. 내부 심사 때문에 최근 3년치 재무제표가 금요일까지 필요해요.
+B|Friday might be tight. Could we send them by next Monday?|금요일은 빠듯할 것 같아요. 다음 주 월요일까지 보내도 될까요?
+A|Monday works, as long as we get them in the morning, Seoul time.|서울 시간으로 월요일 오전에만 받을 수 있다면 괜찮아요.
+B|Got it. I'll make sure they're sent by Monday morning.|알겠어요. 월요일 오전까지 꼭 보내도록 할게요.`,
+k:`Do you have a minute?|잠깐 시간 괜찮으세요?
+I'm following up on ~.|~ 건으로 다시 연락드립니다
+Friday might be tight.|금요일은 빠듯할 것 같아요
+as long as ~|~하기만 하면 (조건 걸기)
+I'll make sure ~.|꼭 ~하도록 하겠습니다`},
+{lv:2,t:'회의 시작과 진행',en:'Opening and running a meeting',who:'Ana',ai:'Ana Silva, project lead from São Paulo, attending a meeting the learner is chairing about a Campinas logistics project',
+scene:'캄피나스 물류센터 프로젝트 점검 회의. 내가 사회자입니다.',
+goal:'회의 목적을 밝히고, 순서를 정하고, 발언자를 지정하며 회의를 주도하기',
+d:`A|Good morning, everyone, and thanks for joining. The purpose of today's meeting is to review the Campinas logistics project.|안녕하세요 여러분, 참석해 주셔서 감사합니다. 오늘 회의 목적은 캄피나스 물류 프로젝트 점검입니다.
+B|Thanks, Jay. Should we start with the numbers?|고마워요, 제이. 숫자부터 볼까요?
+A|Let's begin with a quick project update, then move on to the financials. Ana, could you take us through the update?|먼저 간단한 진행 상황을 보고 재무로 넘어가죠. 아나, 진행 상황을 설명해 주시겠어요?
+B|Sure. Construction is about 60% complete, and we're on budget.|네. 공사는 약 60% 완료됐고, 예산 범위 안에 있어요.
+A|That's great news. Before we move on, are there any questions?|좋은 소식이네요. 넘어가기 전에 질문 있으신가요?
+B|Just one. When do you need our final proposal?|하나만요. 최종 제안서는 언제까지 필요하세요?
+A|Ideally by the end of this month. Let's come back to timing at the end.|가능하면 이달 말까지요. 일정은 마지막에 다시 얘기하죠.`,
+k:`The purpose of today's meeting is ~.|오늘 회의 목적은 ~입니다
+Could you take us through ~?|~을 설명해 주시겠어요?
+Let's move on to ~.|~로 넘어가죠
+Before we move on, any questions?|넘어가기 전에 질문 있으세요?
+Let's come back to that at the end.|그건 마지막에 다시 다루죠`},
+{lv:2,t:'정중하게 반대하기',en:'Agreeing and disagreeing politely',who:'Ana',ai:'Ana Silva, a partner who strongly wants to raise the stake to 40% immediately',
+scene:'파트너가 지분을 지금 바로 40%로 늘리자고 합니다. 나는 시기상조라고 생각합니다.',
+goal:'"No"라고 직접 말하지 않고, 인정 → 이유 → 대안 순서로 반대 의견 내기',
+d:`B|I think we should increase our stake to 40% right away.|지분을 지금 바로 40%로 늘려야 한다고 봐요.
+A|I see your point, but I'm not sure this is the right timing.|무슨 말씀인지 알겠어요. 다만 지금이 적기인지는 잘 모르겠어요.
+B|Why not? The market is growing fast.|왜요? 시장이 빠르게 성장하고 있잖아요.
+A|That's true. However, the Brazilian real has been quite volatile this year.|맞아요. 하지만 올해 브라질 헤알화 변동성이 꽤 컸어요.
+B|So what do you suggest?|그럼 어떻게 하자는 거죠?
+A|How about starting at 25% and increasing it once we hit certain milestones?|25%로 시작해서 특정 목표를 달성하면 늘리는 건 어떨까요?
+B|That sounds reasonable. What kind of milestones?|합리적이네요. 어떤 목표요?
+A|For example, reaching break-even and signing two major clients.|예를 들면 손익분기 도달과 주요 고객 두 곳 계약이요.`,
+k:`I see your point, but ~.|말씀 이해합니다만 ~
+I'm not sure this is the right timing.|지금이 적기인지 모르겠어요
+That's true. However, ~.|맞아요. 하지만 ~
+How about ~ing?|~하는 건 어떨까요?
+That sounds reasonable.|합리적이네요`},
+{lv:3,t:'브라질 시장 데이터 발표',en:'Presenting market data',who:'CEO',ai:'the learner\'s CEO, listening to a briefing on the Brazilian logistics market and asking sharp but fair questions',
+scene:'사장님께 브라질 물류 시장을 차트 한 장으로 브리핑합니다.',
+goal:'차트를 설명하고, 성장 이유와 우리 투자 포인트를 CEO 질문에 맞춰 답하기',
+d:`A|Let me walk you through the key numbers. As you can see on this chart, e-commerce in Brazil has been growing at around 10% a year.|핵심 수치를 설명드리겠습니다. 차트에서 보시듯 브라질 전자상거래는 연 10% 정도 성장하고 있습니다.
+B|That's impressive. What's driving that growth?|인상적이군요. 성장 동력이 뭔가요?
+A|Mainly two things: a growing middle class and instant payments like Pix.|크게 두 가지입니다. 중산층 확대와 Pix 같은 즉시결제입니다.
+B|And where does our investment fit in?|우리 투자는 어디에 들어가는 거죠?
+A|Warehouse capacity hasn't kept up with demand. That's the gap we want to fill.|창고 공급이 수요를 못 따라가고 있습니다. 그 공백을 채우려는 겁니다.
+B|How big is the gap?|공백이 얼마나 큰가요?
+A|We estimate a shortage of about two million square meters around São Paulo. I'll share the source data after the meeting.|상파울루 인근에서 약 200만㎡가 부족한 것으로 추정합니다. 출처 자료는 회의 후 공유드리겠습니다.`,
+k:`Let me walk you through ~.|~을 차근차근 설명드리겠습니다
+As you can see on this chart, ~.|차트에서 보시듯이 ~
+What's driving that growth?|성장 동력이 뭔가요?
+That's the gap we want to fill.|그게 저희가 채우려는 공백입니다
+I'll share the source data after the meeting.|출처 자료는 회의 후 공유드리겠습니다`},
+{lv:3,t:'리스크 설명하기 (환율)',en:'Explaining currency risk',who:'CFO',ai:'the learner\'s Group CFO, skeptical and focused on currency risk and hedging cost',
+scene:'그룹 CFO가 가장 큰 리스크를 묻습니다. 환율 리스크를 솔직하게 설명해야 합니다.',
+goal:'리스크를 숨기지 않고 인정한 뒤, 대응책·비용·최악의 시나리오를 숫자로 설명하기',
+d:`B|What's the biggest risk in this deal?|이번 딜의 가장 큰 리스크는 뭔가요?
+A|To be honest, it's currency risk. The real can move 15 to 20% in a single year.|솔직히 환율 리스크입니다. 헤알화는 1년에 15~20%까지 움직일 수 있습니다.
+B|That could wipe out our returns.|그러면 수익이 다 날아갈 수도 있겠네요.
+A|It could, which is why we're proposing a partial hedge for the first three years.|그럴 수 있습니다. 그래서 첫 3년간 부분 헤지를 제안드리는 겁니다.
+B|How much would that cost?|비용은 얼마나 드나요?
+A|Roughly 4 to 5% a year, but it protects most of the downside.|연 4~5% 정도지만, 하방 위험 대부분을 막아 줍니다.
+B|What happens if we don't hedge?|헤지를 안 하면요?
+A|In the worst-case scenario, we'd lose about a third of our profit.|최악의 경우 이익의 약 3분의 1을 잃게 됩니다.`,
+k:`To be honest, ~.|솔직히 말씀드리면 ~
+which is why ~|그래서 ~하는 겁니다
+It protects most of the downside.|하방 위험 대부분을 막아 줍니다
+In the worst-case scenario, ~.|최악의 시나리오에서는 ~
+Roughly 4 to 5% a year|연 4~5% 정도`},
+{lv:4,t:'가격 조건 협상',en:'Negotiating valuation',who:'Ana',ai:'Ana Silva, on the seller side, defending a 200 million dollar valuation but open to creative structures',
+scene:'상대는 기업가치 2억 달러를 주장하고, 우리 분석은 1.6억 달러입니다.',
+goal:'상대 숫자를 존중하며 근거를 대고, 조건부 지급(earn-out)을 붙인 절충안으로 다음 단계까지 합의하기',
+d:`B|Our valuation is 200 million dollars. We think that's fair.|저희 기업가치는 2억 달러입니다. 합리적이라고 봐요.
+A|We appreciate the work behind that number. However, our analysis puts it closer to 160.|그 숫자 뒤의 노력은 존중합니다. 다만 저희 분석으로는 1.6억에 가깝습니다.
+B|That's quite a gap. How did you get there?|차이가 꽤 크네요. 어떻게 그 숫자가 나왔죠?
+A|We used more conservative growth assumptions, given current interest rates.|현재 금리를 감안해 더 보수적인 성장 가정을 썼습니다.
+B|We could maybe come down to 190, but not much further.|190까지는 내려갈 수 있지만 그 이상은 어려워요.
+A|What if we met at 175, with an earn-out if you hit your 2028 targets?|175로 맞추고, 2028년 목표 달성 시 추가 지급(earn-out)을 붙이면 어떨까요?
+B|An earn-out could work. What would the terms look like?|earn-out이면 가능할 수도 있겠네요. 조건은 어떻게 되나요?
+A|Let's have our teams draft the terms this week and review them together on Friday.|이번 주에 양측 팀이 조건 초안을 만들고 금요일에 함께 검토하시죠.`,
+k:`We appreciate ~. However, ~.|~은 존중합니다. 다만 ~
+Our analysis puts it closer to ~.|저희 분석으로는 ~에 가깝습니다
+How did you get there?|그 숫자가 어떻게 나왔나요?
+What if we met at ~?|~에서 만나면(절충하면) 어떨까요?
+What would the terms look like?|조건은 어떤 모습이 될까요?`},
+{lv:4,t:'상대의 우려 다루기',en:'Handling objections',who:'Budi',ai:'Budi Wijaya, founder of a Jakarta company, worried that a foreign investor will take too much control',
+scene:'인도네시아 창업자가 "경영권을 뺏길까 걱정"이라며 망설입니다.',
+goal:'걱정을 먼저 묻고 인정한 뒤, 계약서에 넣을 수 있는 구체적 약속으로 신뢰 얻기',
+d:`B|Honestly, we're worried that you'll want too much control.|솔직히 너무 많은 통제권을 원하실까 봐 걱정이에요.
+A|I understand your concern. Can you tell me more about what worries you?|걱정하시는 거 이해합니다. 어떤 점이 걱정되시는지 더 말씀해 주시겠어요?
+B|In past deals, foreign investors replaced the management team.|예전 딜에서 외국 투자자들이 경영진을 교체했거든요.
+A|That's a fair point. We have no plans to replace your team. Your local knowledge is exactly why we want to invest.|타당한 지적입니다. 저희는 경영진을 바꿀 계획이 없습니다. 현지 경험이 바로 저희가 투자하려는 이유니까요.
+B|How can we be sure?|어떻게 확신할 수 있죠?
+A|We're happy to put it in writing: management stays in place for at least three years.|기꺼이 문서로 약속하겠습니다. 최소 3년간 현 경영진 유지입니다.
+B|And board seats?|이사회 자리는요?
+A|We'd ask for two of seven seats. You'd keep the majority.|7석 중 2석을 요청드립니다. 과반은 그대로 유지하시는 겁니다.`,
+k:`I understand your concern.|우려하시는 점 이해합니다
+Can you tell me more about ~?|~에 대해 더 말씀해 주시겠어요?
+That's a fair point.|타당한 지적입니다
+We're happy to put it in writing.|기꺼이 문서로 남기겠습니다
+You'd keep the majority.|과반은 유지하시게 됩니다`},
+{lv:5,t:'사장단 투자 승인 발표',en:'Asking the board for approval',who:'Chair',ai:'the chairman of the learner\'s board, deciding whether to approve a cold-chain logistics investment in Indonesia; wants the conclusion first and asks about timing, return and downside',
+scene:'사장단 회의. 인도네시아 콜드체인 물류 5천만 달러 투자 승인을 요청합니다.',
+goal:'결론(요청 금액)을 먼저 말하고, 왜 지금인지·수익률·리스크 대비책·오늘 필요한 결정을 2분 안에 전달하기',
+d:`A|Thank you for your time. In short, I'm asking for approval to invest 50 million dollars in Indonesian cold-chain logistics.|시간 내주셔서 감사합니다. 결론부터 말씀드리면, 인도네시아 콜드체인 물류에 5천만 달러 투자 승인을 요청드립니다.
+B|Why Indonesia, and why now?|왜 인도네시아이고, 왜 지금인가?
+A|Indonesia has 280 million people, and cold storage covers only a small part of food demand. Early movers will set the standard.|인구 2억 8천만에 냉장 물류는 식품 수요의 일부만 감당합니다. 먼저 들어가는 쪽이 표준을 만듭니다.
+B|What's the expected return?|기대 수익률은?
+A|Our base case is an IRR of around 14%, with payback in six years.|기본 시나리오 IRR은 약 14%, 투자 회수는 6년입니다.
+B|And if things go wrong?|일이 틀어지면?
+A|We've structured it in two phases. If phase one misses its targets, we can stop before committing the remaining 30 million.|2단계로 설계했습니다. 1단계가 목표에 못 미치면 나머지 3천만 달러 집행 전에 멈출 수 있습니다.
+B|Sensible. What do you need from us today?|합리적이군. 오늘 우리에게 필요한 건?
+A|Approval for phase one, 20 million dollars, so we can sign the term sheet by the end of the quarter.|1단계 2천만 달러 승인입니다. 그래야 분기 말까지 텀시트에 서명할 수 있습니다.`,
+k:`In short, I'm asking for ~.|결론부터 말씀드리면 ~을 요청드립니다
+Early movers will set the standard.|먼저 들어가는 쪽이 표준을 만듭니다
+Our base case is ~.|기본 시나리오는 ~입니다
+We've structured it in two phases.|2단계로 구조화했습니다
+What I need from you today is ~.|오늘 필요한 결정은 ~입니다`},
+{lv:5,t:'투자자 Q&A와 실사',en:'Investor Q&A and due diligence',who:'Rachel',ai:'Rachel Tan, a demanding institutional investor from a Singapore fund, probing projections, the local partner, due diligence and reporting',
+scene:'싱가포르 기관투자자가 날카로운 질문을 이어갑니다.',
+goal:'당황하지 않고 "인정 → 숫자 → 대책" 순서로 답해 투자자의 신뢰를 얻기',
+d:`B|Your projections look optimistic. What if growth is half of what you expect?|전망이 낙관적으로 보여요. 성장이 예상의 절반이면요?
+A|Good question. We ran that scenario. At half the growth, the IRR drops to about 8%, which still beats our cost of capital.|좋은 질문입니다. 그 시나리오도 돌려 봤습니다. 성장이 절반이면 IRR이 약 8%로 떨어지지만 여전히 자본비용보다 높습니다.
+B|Who is your local partner, and how did you vet them?|현지 파트너는 누구고, 어떻게 검증했나요?
+A|We've worked with them for three years, and we hired an independent firm for legal and financial due diligence.|3년간 함께 일했고, 독립 기관에 법무·재무 실사를 맡겼습니다.
+B|Did the due diligence raise any red flags?|실사에서 위험 신호가 있었나요?
+A|Two minor tax-filing issues. Both have been resolved, and I can share the report.|세금 신고 관련 경미한 이슈 두 건이 있었고 모두 해결됐습니다. 보고서도 공유드릴 수 있습니다.
+B|Last question. How will you report to investors?|마지막 질문이요. 투자자 보고는 어떻게 하죠?
+A|Quarterly reports with key KPIs, plus an annual site visit. We believe in no surprises.|핵심 KPI가 담긴 분기 보고와 연 1회 현장 방문입니다. 깜짝 놀랄 일이 없게 하는 게 원칙입니다.`,
+k:`Good question. We ran that scenario.|좋은 질문입니다. 그 시나리오도 검토했습니다
+~ still beats our cost of capital.|~은 여전히 자본비용을 웃돕니다
+How did you vet them?|어떻게 검증했나요?
+Did it raise any red flags?|위험 신호가 있었나요?
+We believe in no surprises.|깜짝 놀랄 일 없게 투명하게 하겠습니다`}
+].map((l,i)=>({...l,id:'l'+(i+1),
+ lines:l.d.split('\n').map((s,j)=>{const[a,b,c]=s.split('|');return{s:a,en:b,ko:c,id:'l'+(i+1)+'-'+j}}),
+ keys:l.k.split('\n').map(s=>s.split('|'))}));
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get('bec-done',{}), pref=store.get('bec-pref',{ko:true,hide:false,rate:1,auto:true});
+let cur=L.find(l=>'#'+l.id===location.hash)||L.find(l=>!done[l.id])||L[0];
+let tab='dlg', T=null, S=null, D=null, chats={}, evals={}, busy=false, nowId=null;
+const savePref=()=>store.set('bec-pref',pref);
+const cu=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+
+/* ---------- speech ---------- */
+const VO={A:'airy',B:'rounded'};
+function mark(id){nowId=id;document.querySelectorAll('.ln').forEach(e=>e.classList.toggle('now',e.dataset.id===id))}
+function say(items){
+  if(T){T.speak(items.map(x=>({text:x.text,voice:VO[x.s]||'rounded',language:'en',rate:pref.rate,id:x.id}))).catch(()=>{});return}
+  const ss=window.speechSynthesis;if(!ss)return;ss.cancel();
+  items.forEach(x=>{const u=new SpeechSynthesisUtterance(x.text);u.lang='en-US';u.rate=pref.rate;u.pitch=x.s==='A'?1.15:.9;u.onstart=()=>mark(x.id||null);u.onend=()=>{if(x===items[items.length-1])mark(null)};ss.speak(u)});
+}
+function hush(){if(T)T.stop();else if(window.speechSynthesis)speechSynthesis.cancel();mark(null)}
+
+/* ---------- map ---------- */
+const svg=$('#mapsvg');
+function lvDone(i){const ls=L.filter(l=>l.lv===i);return ls.filter(l=>done[l.id]).length/ls.length}
+function drawMap(){
+  const W=svg.clientWidth,H=svg.clientHeight,n=LV.length,pad=Math.min(60,W*.07),small=W<520;
+  const pts=LV.map((_,i)=>[pad+(W-2*pad)*i/(n-1),H*.42+(i%2?-1:1)*H*.12]);
+  let d='M'+pts[0].join(',');for(let i=1;i<n;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
+  const ci=cur.lv;
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`+
+  pts.map(([x,y],i)=>{const p=lvDone(i),r=small?13:17,C=2*Math.PI*r;return`<g class="stop" data-lv="${i}" tabindex="0" role="button" aria-label="${LV[i].n} 레벨">
+   <circle cx="${x}" cy="${y+3}" r="${r}" fill="var(--line)" opacity=".6"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="${p===1?'var(--teal)':'var(--card)'}" stroke="${i===ci?'var(--cla)':'var(--ink)'}" stroke-width="${i===ci?4:2}"/>
+   ${p>0&&p<1?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--teal)" stroke-width="4" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 ${x} ${y})"/>`:''}
+   <text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${p===1?'#fff':'var(--ink)'}">${i+1}</text>
+   <text x="${x}" y="${y+r+22}" text-anchor="middle" font-size="${small?12:15}" font-weight="800" fill="var(--ink)">${LV[i].n}</text>
+   ${small?'':`<text x="${x}" y="${y+r+40}" text-anchor="middle" font-size="13" fill="var(--mute)">${LV[i].e}</text>`}</g>`}).join('');
+}
+const ro=new ResizeObserver(drawMap);ro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('.stop');if(g)go(L.find(l=>l.lv===+g.dataset.lv))});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.stop');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(L.find(l=>l.lv===+g.dataset.lv))}});
+
+/* ---------- nav ---------- */
+function renderNav(){
+  const n=Object.keys(done).filter(k=>done[k]).length;
+  $('#pct').innerHTML=`<b>${n}</b> / ${L.length} 레슨 완료`;
+  $('#nav').innerHTML=LV.map((v,i)=>`<div class="lv">${i+1}. ${v.n} · ${v.e}</div>`+L.filter(l=>l.lv===i).map(l=>
+   `<button data-id="${l.id}" class="${l===cur?'on':''} ${done[l.id]?'done':''}"><span class="dot">${done[l.id]?'✓':''}</span>${esc(l.t)}</button>`).join('')).join('');
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(L.find(l=>l.id===b.dataset.id))});
+function go(l){if(!l)return;hush();cur=l;tab='dlg';try{history.replaceState(null,'','#'+l.id)}catch(e){}render();$('#panel').scrollIntoView({block:'nearest'})}
+addEventListener('hashchange',()=>{const l=L.find(x=>'#'+x.id===location.hash);if(l&&l!==cur){cur=l;render()}});
+
+/* ---------- panel ---------- */
+function render(){renderNav();drawMap();const l=cur;
+  $('#panel').innerHTML=`<span class="chip">Level ${l.lv+1} · ${LV[l.lv].n} — ${LV[l.lv].e}</span>
+  <h2>${esc(l.t)}</h2><p class="en">${esc(l.en)}</p>
+  <div class="scene">${esc(l.scene)}</div>
+  <div class="tabs" role="tablist">
+   ${[['dlg','① 대화 듣기'],['key','② 핵심 표현'],['rp','③ Claude와 롤플레이']].map(([k,n])=>`<button role="tab" data-tab="${k}" class="${tab===k?'on':''}" aria-selected="${tab===k}">${n}</button>`).join('')}
+  </div><div id="body"></div>
+  <div class="bar" style="margin-top:22px"><button class="b ${done[l.id]?'on':''}" id="mk">${done[l.id]?'✓ 완료한 레슨':'이 레슨 완료 표시'}</button>
+  ${L.indexOf(l)<L.length-1?`<button class="b" id="nx">다음 레슨 →</button>`:''}</div>
+  <p class="note">대화 속 회사·인물·수치는 연습용 예시입니다.</p>`;
+  body();
+}
+function body(){const l=cur,b=$('#body');
+  if(tab==='dlg'){
+    b.innerHTML=`<div class="bar"><button class="b p" id="pa">▶ 전체 듣기</button><button class="b" id="st">■ 멈춤</button>
+     <label>속도 <select id="rt">${[.8,.9,1,1.15].map(r=>`<option value="${r}" ${pref.rate==r?'selected':''}>${r}×</option>`).join('')}</select></label>
+     <button class="b ${pref.ko?'on':''}" id="tk">한국어</button><button class="b ${pref.hide?'on':''}" id="th">내 대사 가리기</button></div>
+     <div>${l.lines.map(x=>`<div class="ln ${x.s} ${pref.hide&&x.s==='A'?'hid':''} ${x.id===nowId?'now':''}" data-id="${x.id}">
+      <div class="who">${x.s==='A'?'나 (Jay)':esc(l.who)}</div>
+      <div><div class="t">${esc(x.en)}</div>${pref.ko?`<div class="k">${esc(x.ko)}</div>`:''}</div>
+      <button class="ic" data-say="${x.id}" aria-label="이 문장 듣기">▶</button></div>`).join('')}</div>
+     <p class="note">${pref.hide?'가려진 내 대사를 먼저 소리 내어 말해 보고, 클릭해서 정답을 확인하세요.':'익숙해지면 "내 대사 가리기"로 내 차례를 직접 말해 보세요.'}</p>`;
+  }else if(tab==='key'){
+    b.innerHTML=`<div class="bar"><button class="b p" id="pk">▶ 표현 전체 듣기</button><button class="b" id="st">■ 멈춤</button></div>`+
+     l.keys.map(([e,k],i)=>`<div class="kx"><div><div class="t">${esc(e)}</div><div class="k">${esc(k)}</div></div><button class="ic" data-key="${i}" aria-label="듣기">▶</button></div>`).join('')+
+     `<p class="note">각 표현을 3번씩 따라 말한 뒤 ③ 롤플레이에서 실제로 써 보세요.</p>`;
+  }else rp();
+}
+$('#panel').addEventListener('click',e=>{const t=e.target,l=cur;
+  const tb=t.closest('[data-tab]');if(tb){hush();tab=tb.dataset.tab;render();return}
+  if(t.id==='mk'){done[l.id]=!done[l.id];store.set('bec-done',done);render();return}
+  if(t.id==='nx'){go(L[L.indexOf(l)+1]);return}
+  if(t.id==='pa'){say(l.lines.map(x=>({text:x.en,s:x.s,id:x.id})));return}
+  if(t.id==='pk'){say(l.keys.map(([e])=>({text:e.replace(/~/g,'something'),s:'B'})));return}
+  if(t.id==='st'){hush();return}
+  if(t.id==='tk'){pref.ko=!pref.ko;savePref();body();return}
+  if(t.id==='th'){pref.hide=!pref.hide;savePref();body();return}
+  const sy=t.closest('[data-say]');if(sy){const x=l.lines.find(x=>x.id===sy.dataset.say);say([{text:x.en,s:x.s,id:x.id}]);return}
+  const ky=t.closest('[data-key]');if(ky){say([{text:l.keys[+ky.dataset.key][0].replace(/~/g,'something'),s:'B'}]);return}
+  const hd=t.closest('.hid .t');if(hd){hd.parentElement.parentElement.classList.remove('hid');return}
+  const ps=t.closest('[data-play]');if(ps){say([{text:ps.dataset.play,s:ps.dataset.s||'B'}]);return}
+  if(t.id==='go')rpStart();if(t.id==='send')rpSend();if(t.id==='ev')rpEval();if(t.id==='hint')rpHint();if(t.id==='mic')mic();
+  if(t.id==='au'){pref.auto=!pref.auto;savePref();t.classList.toggle('on',pref.auto)}
+});
+$('#panel').addEventListener('change',e=>{if(e.target.id==='rt'){pref.rate=+e.target.value;savePref();if(T)T.setRate(pref.rate)}});
+$('#panel').addEventListener('keydown',e=>{if(e.target.id==='inp'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();rpSend()}});
+
+/* ---------- role-play with Claude ---------- */
+function rp(){const l=cur,b=$('#body'),c=chats[l.id]||[];
+  if(!S){b.innerHTML=`<p class="empty">이 화면에서는 Claude 연결을 사용할 수 없습니다. claude.ai에서 이 페이지를 열면 Claude와 실시간 롤플레이가 됩니다. ①·② 학습은 그대로 이용할 수 있어요.</p>`;return}
+  b.innerHTML=`<div class="roles"><div><b>나</b>Jay Kim · 해외투자팀</div><div><b>Claude 역할</b>${esc(l.who)} — ${esc(l.scene)}</div><div><b>미션</b>${esc(l.goal)}</div></div>
+  <div class="bar"><button class="b p" id="go">${c.length?'처음부터 다시':'롤플레이 시작'}</button><button class="b" id="hint">힌트 표현</button>
+   <button class="b" id="ev" ${c.filter(m=>m.r==='me').length<2?'disabled':''}>대화 끝내고 평가 받기</button><button class="b ${pref.auto?'on':''}" id="au">답변 자동 음성</button></div>
+  <div class="log" id="log" aria-live="polite">${c.length?c.map(m=>m.r==='me'?`<div class="msg me">${esc(m.t)}</div>`+(m.fix||m.better?`<div class="fb">${m.fix?esc(m.fix):''}${m.better?`<br><b>더 자연스럽게:</b> ${esc(m.better)} <button class="ic" style="width:32px;height:32px" data-play="${esc(m.better)}" data-s="A" aria-label="듣기">▶</button>`:''}</div>`:''):
+   `<div class="msg ai"><div class="t">${esc(m.t)} <button class="ic" style="width:32px;height:32px" data-play="${esc(m.t)}" aria-label="다시 듣기">▶</button></div>${m.ko?`<div class="k">${esc(m.ko)}</div>`:''}</div>`).join(''):
+   '<p class="empty">"롤플레이 시작"을 누르면 Claude가 상대 역할로 먼저 말을 겁니다. 영어로 답하세요. 매 답변마다 한국어 교정이 붙습니다.</p>'}
+   ${busy?'<p class="k">Claude가 생각 중…</p>':''}</div>
+  <div class="row"><textarea id="inp" rows="2" placeholder="영어로 답해 보세요 (Enter 전송, Shift+Enter 줄바꿈)" ${c.length?'':'disabled'}></textarea>
+   ${D?`<button class="ic" id="mic" aria-label="말해서 입력" title="말해서 입력">🎤</button>`:''}<button class="b p" id="send" ${c.length&&!busy?'':'disabled'}>전송</button></div>
+  <div id="evbox">${evals[l.id]?evHtml(evals[l.id]):''}</div>`;
+  const lg=$('#log');lg.scrollTop=lg.scrollHeight;
+}
+function prompt(l,c,first){
+  return `You are a role-play partner in a business English course for a Korean professional who works on overseas investment (Brazil, Indonesia and more).
+Level: ${LV[l.lv].e} — use ${LV[l.lv].g}.
+Scenario (Korean): ${l.scene}
+You play: ${l.ai}. The learner plays: ${ME}.
+Learner's mission (Korean): ${l.goal}
+Rules: stay in character; reply in 1-3 sentences of natural spoken business English; keep the scenario moving, usually with one question; make the learner work toward the mission; if the mission is clearly achieved, wrap up warmly in character.
+${first?'Start the conversation now with your opening line (if the scenario has the learner speak first, greet them briefly and invite them to begin).':'Conversation so far:\n'+c.map(m=>(m.r==='me'?'Learner: ':'You: ')+m.t).join('\n')}
+Return only JSON: {"reply":"your in-character English line","ko":"natural Korean translation of reply","fix":"${first?'':'Korean feedback on the learner\'s LAST message (grammar, word choice, tone, politeness) in 1-2 short sentences; empty string if it was already natural'}","better":"${first?'':'a more natural, professional English version of the learner\'s LAST message; empty string if it was already good'}"}`;
+}
+async function ask(p){let v=await S.json(p,{cache:false});if(typeof v==='string')v=JSON.parse(v);return v||{}}
+function err(e){const lg=$('#log');if(!lg)return;const p=document.createElement('p');p.className='k';
+  p.textContent=e&&e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':e&&e.code==='not_granted'?'Claude 사용이 허용되지 않았습니다.':'응답을 받지 못했어요. 다시 시도해 주세요.';lg.appendChild(p)}
+async function rpStart(){if(busy)return;const l=cur;hush();chats[l.id]=[];delete evals[l.id];busy=true;rp();
+  try{const v=await ask(prompt(l,[],true));chats[l.id].push({r:'ai',t:String(v.reply||''),ko:String(v.ko||'')});busy=false;rp();if(pref.auto&&cur===l)say([{text:String(v.reply||''),s:'B'}]);$('#inp')?.focus()}
+  catch(e){busy=false;rp();err(e)}}
+async function rpSend(){const l=cur,i=$('#inp');if(busy||!i)return;const t=i.value.trim();if(!t)return;if(D)D.stop().catch(()=>{});
+  const c=chats[l.id];const me={r:'me',t};c.push(me);busy=true;hush();rp();
+  try{const v=await ask(prompt(l,c,false));me.fix=String(v.fix||'');me.better=String(v.better||'');c.push({r:'ai',t:String(v.reply||''),ko:String(v.ko||'')});busy=false;rp();
+   if(pref.auto&&cur===l)say([{text:String(v.reply||''),s:'B'}]);$('#inp')?.focus()}
+  catch(e){c.pop();busy=false;rp();$('#inp').value=t;err(e)}}
+function rpHint(){const l=cur,i=$('#inp'),k=l.keys[Math.floor(Math.random()*l.keys.length)];
+  const lg=$('#log');if(!lg)return;const p=document.createElement('div');p.className='fb';p.style.alignSelf='start';
+  p.textContent='💡 써 볼 표현: '+k[0]+' — '+k[1];lg.appendChild(p);lg.scrollTop=lg.scrollHeight;i?.focus()}
+async function rpEval(){const l=cur,c=chats[l.id]||[];if(busy)return;busy=true;$('#evbox').innerHTML='<p class="k">Claude가 대화를 평가하고 있어요…</p>';
+  try{const v=await ask(`You are an encouraging but honest business English coach for a Korean professional in overseas investment. Evaluate the learner's English in this role-play.
+Level: ${LV[l.lv].e}. Scenario (Korean): ${l.scene}. Mission (Korean): ${l.goal}
+Transcript:
+${c.map(m=>(m.r==='me'?'Learner: ':'Partner: ')+m.t).join('\n')}
+Return only JSON: {"score":0-100 integer,"mission":"Korean: was the mission achieved, 1 sentence","good":["Korean, up to 3 specific strengths"],"fix":[{"before":"learner's original phrase","after":"better English","why":"Korean reason, short"}],"next":["up to 3 English expressions to practise next, each with Korean meaning in parentheses"]}`);
+   evals[l.id]=v;busy=false;$('#evbox').innerHTML=evHtml(v);if((+v.score||0)>=70&&!done[l.id]){done[l.id]=true;store.set('bec-done',done);renderNav();drawMap();const mk=$('#mk');if(mk){mk.classList.add('on');mk.textContent='✓ 완료한 레슨'}}}
+  catch(e){busy=false;$('#evbox').innerHTML='<p class="k">평가를 받지 못했어요. 다시 시도해 주세요.</p>'}}
+function evHtml(v){const a=x=>Array.isArray(x)?x:[];
+  return `<div class="ev"><div class="sc">${esc(Math.round(+v.score||0))}<span style="font-size:18px">점</span></div><p>${esc(v.mission)}</p>
+  ${a(v.good).length?`<h3>잘한 점</h3><ul>${a(v.good).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+  ${a(v.fix).length?`<h3>이렇게 바꿔 보세요</h3><ul>${a(v.fix).map(f=>`<li><s>${esc(f.before)}</s> → <b>${esc(f.after)}</b> <button class="ic" style="width:32px;height:32px" data-play="${esc(f.after)}" data-s="A" aria-label="듣기">▶</button><br><span class="k">${esc(f.why)}</span></li>`).join('')}</ul>`:''}
+  ${a(v.next).length?`<h3>다음에 연습할 표현</h3><ul>${a(v.next).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+  <p class="k">70점 이상이면 레슨이 자동으로 완료 표시됩니다.</p></div>`}
+
+/* ---------- dictation ---------- */
+let mB='',mF='';
+function mic(){const b=$('#mic'),i=$('#inp');if(!D||!i||i.disabled)return;
+  if(b.classList.contains('on')){D.stop().catch(()=>{});return}
+  hush();mB=i.value?i.value.trim()+' ':'';mF='';D.start().catch(()=>{});}
+function micInit(){
+  D.onPartial(({text})=>{const x=$('#inp');if(x)x.value=mB+mF+text});
+  D.onFinal(({text})=>{mF+=text+' ';const x=$('#inp');if(x)x.value=mB+mF});
+  D.onState(({state})=>{const m=$('#mic');if(m)m.classList.toggle('on',state==='listening')});}
+
+render();
+cu('tts').then(t=>{if(!t)return;T=t;T.onLine(({id})=>mark(id||null));T.onState(({state})=>{if(state==='idle')mark(null)})});
+cu('sample').then(s=>{S=s;if(tab==='rp')body()});
+cu('dictation').then(d=>{D=d;if(D)micInit();if(tab==='rp')body()});
+}
+</script>
+</body>
+</html>
