@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HBI 방글라데시 비즈니스 코스</title>
-<meta name="claude:search" content="A Bangladesh business course app for a Korean company setting up a subsidiary: English conversation lessons with staff, factory managers, banks, government agencies and buyers, from basic to advanced, read aloud and practised live with Claude as a role-play partner. It also has a meeting English phrase bank, an essential vocabulary bank with flashcards, a Bangladesh knowledge base on company setup, labour, tax, legal and compliance, and an AI work-tools section with runnable prompt recipes. Green header with a route map of six levels.">
+<meta name="claude:search" content="A Bangladesh business course app for a Korean company setting up a subsidiary: English conversation lessons with staff, factories, banks, officials and buyers, read aloud and practised live with Claude. It adds meeting English, an essential vocabulary bank, a Bangladesh knowledge base on setup, labour, tax, legal and compliance, AI work-tool recipes, and a schedule page that turns Google Calendar meetings into minutes and retrospectives saved to Notion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +98,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px
 .rlist button.on{background:var(--grn);color:#fff}
 .out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px;min-height:60px}
 pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,monospace;margin:8px 0}
-@media(max-width:900px){main,.kb,.rc{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;padding:8px}nav .lv{display:none}nav button{flex:none;width:auto;white-space:nowrap}.toc{position:static;flex-direction:row;overflow-x:auto}.toc a{flex:none;background:var(--card)}.rlist{display:flex;overflow-x:auto;gap:4px}.rlist button{flex:none;width:auto;white-space:nowrap}}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.evt{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:8px}.evt.on{background:var(--soft)}.evt .t{font-weight:600}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.form input,.form select{font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.act{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.act input{width:20px;height:20px;margin-top:3px;flex:none}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)!important}main,.kb,.rc{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;padding:8px}nav .lv{display:none}nav button{flex:none;width:auto;white-space:nowrap}.toc{position:static;flex-direction:row;overflow-x:auto}.toc a{flex:none;background:var(--card)}.rlist{display:flex;overflow-x:auto;gap:4px}.rlist button{flex:none;width:auto;white-space:nowrap}}
 @media(max-width:600px){.ln{grid-template-columns:minmax(0,1fr) 44px}.ln .who{grid-column:1/-1;padding:0}.msg,.fb{max-width:96%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.ln,.msg{transition:background .25s}}
 </style>
@@ -116,7 +121,7 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 
   <div class="fig" aria-label="회화 코스 레벨 진행 지도"><svg id="mapsvg"></svg></div>
 </header>
 <div class="secs" id="secs">
-  <a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a>
+  <a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a><a href="#schedule">일정·회의록</a>
 </div>
 <div class="wrap">
   <div id="meetTop"></div>
@@ -585,7 +590,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done=store.get('hbi-done',{}),pref=store.get('hbi-pref',{ko:true,hide:false,rate:1,auto:true});
 const savePref=()=>store.set('hbi-pref',pref);
-const SECS=['course','meeting','words','bangladesh','ai-tools'];
+const SECS=['course','meeting','words','bangladesh','ai-tools','schedule'];
 let sec='course',cur=CL.find(l=>!done[l.id])||CL[0],tab='dlg',T=null,S=null,D=null,chats={},evals={},busy=false,nowId=null;
 let vcat=0,vq='',vcard=false,rsel=0,rout={},rbusy=false;
 const cu=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -635,7 +640,7 @@ function render(){
   const isL=sec==='course'||sec==='meeting';
   $('#lessons').style.display=isL?'':'none';$('#meetTop').innerHTML='';$('#other').innerHTML='';
   if(isL){const pool=sec==='course'?CL:ML;if(!pool.includes(cur))cur=pool[0];if(sec==='meeting')renderMeetTop();renderNav();renderLesson()}
-  else if(sec==='words')renderWords();else if(sec==='bangladesh')renderKB();else renderAI();
+  else if(sec==='words')renderWords();else if(sec==='bangladesh')renderKB();else if(sec==='schedule'){if(!rec.date)rec.date=ymd(new Date());renderSched()}else renderAI();
 }
 
 /* ================= LESSONS ================= */
@@ -744,14 +749,14 @@ function evHtml(v){const a=x=>Array.isArray(x)?x:[];
   ${a(v.fix).length?`<h3>이렇게 바꿔 보세요</h3><ul>${a(v.fix).map(f=>`<li><s>${esc(f.before)}</s> → <b>${esc(f.after)}</b> <button class="ic sm" data-play="${esc(f.after)}" data-v="airy" aria-label="듣기">▶</button><br><span class="k">${esc(f.why)}</span></li>`).join('')}</ul>`:''}
   ${a(v.next).length?`<h3>다음에 연습할 표현</h3><ul>${a(v.next).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
   <p class="k">70점 이상이면 레슨이 자동으로 완료 표시됩니다.</p></div>`}
-let mB='',mF='';
+let mB='',mF='',micTarget='inp';
 function mic(){const b=$('#mic'),i=$('#inp');if(!D||!i||i.disabled)return;
   if(b.classList.contains('on')){D.stop().catch(()=>{});return}
-  hush();mB=i.value?i.value.trim()+' ':'';mF='';D.start().catch(()=>{})}
+  hush();micTarget='inp';mB=i.value?i.value.trim()+' ':'';mF='';D.start().catch(()=>{})}
 function micInit(){
-  D.onPartial(({text})=>{const x=$('#inp');if(x)x.value=mB+mF+text});
-  D.onFinal(({text})=>{mF+=text+' ';const x=$('#inp');if(x)x.value=mB+mF});
-  D.onState(({state})=>{const m=$('#mic');if(m)m.classList.toggle('on',state==='listening')})}
+  D.onPartial(({text})=>{const x=$('#'+micTarget);if(x)x.value=mB+mF+text});
+  D.onFinal(({text})=>{mF+=text+' ';const x=$('#'+micTarget);if(x){x.value=mB+mF;if(micTarget==='rNotes')grab()}});
+  D.onState(({state})=>{const m=$(micTarget==='rNotes'?'#rMic':'#mic');if(m)m.classList.toggle('on',state==='listening')})}
 
 /* ================= MEETING TOP ================= */
 function renderMeetTop(){
@@ -887,12 +892,143 @@ async function runRecipe(){const i=rsel,inp=$('#rin');if(rbusy||!S||!inp)return;
    rout[i]=res.text;rbusy=false;if(sec==='ai-tools'&&rsel===i){renderRecipe();$('#rin').value=txt}}
   catch(e){rbusy=false;if(sec==='ai-tools'&&rsel===i){renderRecipe();$('#rin').value=txt;const o=$('#rout');o.hidden=false;o.textContent=e&&e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'실행하지 못했어요. 다시 시도해 주세요.'}}}
 
+/* ================= SCHEDULE & MINUTES ================= */
+const GC='Google Calendar',NO='Notion',DS='4325f43e-082b-817c-bd3d-000beb09952b',DSURL='collection://'+DS,DBLINK='https://app.notion.com/p/4325f43e082b81718927cbe82abe2098';
+const TYPES=['사내','공장','은행','정부기관','바이어','파트너','본사','기타'];
+let M=null,calRange='next',cal={ev:null,err:null,at:null},calUn=null,nl={rows:null,err:null},nlUn=null,sel=null,prepOut='',prepBusy=false;
+let rec={title:'',date:'',who:'',type:'사내',notes:''},mout=null,mbusy=false,saved=null,actSel={},wbusy=false,wmsg='';
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const isoL=d=>ymd(d)+`T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+function errMsg(e,s){const c=e&&e.code;return c==='server_not_connected'||c==='selection_required'?`claude.ai 설정 → 커넥터에서 ${s}을(를) 연결해 주세요.`:c==='needs_reauth'?`${s} 연결이 만료됐어요. claude.ai 설정 → 커넥터에서 다시 연결해 주세요.`:c==='not_in_manifest'||c==='blocked_by_policy'?`이 화면에서는 ${s}을(를) 쓸 수 없어요 (허용하지 않았거나 사용 불가).`:c==='approval_required'?`${s} 사용 승인이 필요해요. 버튼을 다시 눌러 허용해 주세요.`:c==='not_granted'||c==='capability_disabled'||c==='held_export'?(e.message||'이 화면에서는 커넥터 연동을 쓸 수 없어요. claude.ai에서 열어 주세요.'):c==='server_unavailable'?`${s}이(가) 잠시 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.`:`${s} 요청이 실패했어요${e&&e.message?': '+e.message:''}.`}
+function calInput(){const n=new Date(),s=new Date(n);if(calRange==='next'){s.setHours(0,0,0,0);const e=new Date(s);e.setDate(e.getDate()+14);return{startTime:isoL(s),endTime:isoL(e),orderBy:'startTime',pageSize:50}}
+  const s2=new Date(n);s2.setDate(s2.getDate()-14);s2.setHours(0,0,0,0);return{startTime:isoL(s2),endTime:isoL(n),orderBy:'startTime',pageSize:50}}
+function watchCal(){if(!M)return;if(calUn)calUn();cal={ev:null,err:null,at:null};
+  calUn=M.watchTool(GC,'list_events',calInput(),ev=>{if(ev.type==='data'){const p=ev.result.payload||{};cal.ev=(p.events||p.items||[]).filter(x=>x&&x.status!=='cancelled');cal.err=null;cal.at=ev.result.cache?ev.result.cache.storedAt:Date.now()}
+   else{const c=ev.error&&ev.error.code;if(['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest','not_granted','capability_disabled','held_export'].includes(c))cal.ev=null;cal.err=ev.error}
+   if(sec==='schedule')calList()},{cache:{staleTime:60000,gcTime:600000}})}
+function watchNotes(){if(!M||nlUn)return;
+  nlUn=M.watchTool(NO,'notion-query-data-sources',{data:{mode:'rows',data_source_url:DSURL,sort:[{property:'날짜',direction:'descending'}],limit:10}},ev=>{
+   if(ev.type==='data'){const p=ev.result.payload||{};nl.rows=Array.isArray(p.results)?p.results:[];nl.err=null}else{const c=ev.error&&ev.error.code;if(['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest'].includes(c))nl.rows=null;nl.err=ev.error}
+   if(sec==='schedule')noteList()},{cache:{staleTime:60000,gcTime:600000}})}
+const evStart=x=>(x.start&&(x.start.dateTime||x.start.date))||'';
+const evWho=x=>(x.attendees||[]).filter(a=>!a.self).map(a=>a.displayName||a.email).filter(Boolean).join(', ');
+function fmtWhen(x){const s=evStart(x);if(!s)return'';if(s.length<=10)return s+' 종일';const d=new Date(s);return isNaN(d)?s:`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function renderSched(){
+  $('#other').innerHTML=`<div class="sched">
+  <div class="card"><h2>내 일정</h2><p class="en">Google 캘린더 일정을 불러옵니다. 회의 전에는 "준비", 회의 후에는 "회의록"을 누르세요.</p>
+   <div class="pills" style="margin-top:14px"><button data-cr="next" class="${calRange==='next'?'on':''}">앞으로 2주</button><button data-cr="past" class="${calRange==='past'?'on':''}">지난 2주</button><button id="calRe">새로고침</button></div>
+   <div id="calList"></div></div>
+  <div class="card" id="recCard"></div></div>
+  <div class="card" style="margin-top:24px"><div class="bar" style="justify-content:space-between"><h2>최근 회의록 (Notion)</h2><a class="b s" href="${DBLINK}">Notion에서 전체 보기</a></div><div id="nList"></div></div>`;
+  calList();recCard();noteList();
+}
+function calList(){const b=$('#calList');if(!b)return;
+  if(!M){b.innerHTML='<p class="empty">이 화면에서는 커넥터 연동을 쓸 수 없어요. claude.ai에서 열면 Google 캘린더가 연결됩니다. 오른쪽 회의 기록은 직접 입력해서 쓸 수 있어요.</p>';return}
+  if(cal.err&&!cal.ev){b.innerHTML=`<p class="empty">${esc(errMsg(cal.err,GC))}</p><button class="b s" id="calRe2">다시 시도</button>`;return}
+  if(!cal.ev){b.innerHTML='<p class="empty">일정을 불러오는 중…</p>';return}
+  b.innerHTML=(cal.ev.length?cal.ev.map((x,i)=>`<div class="evt ${sel&&sel.id===x.id?'on':''}"><div><div class="t">${esc(x.summary||'(제목 없음)')}</div><div class="k">${esc(fmtWhen(x))}${x.location?' · '+esc(x.location):''}${evWho(x)?' · '+esc(evWho(x)):''}</div></div>
+   <div class="bar" style="margin:0"><button class="b s" data-prep="${i}">준비</button><button class="b s p" data-rec="${i}">회의록</button></div></div>`).join(''):'<p class="empty">이 기간에는 일정이 없습니다.</p>')+
+   (cal.err?`<p class="note">${esc(errMsg(cal.err,GC))} (마지막으로 불러온 목록 표시 중)</p>`:'')+(cal.at?`<p class="note">불러온 시각 ${esc(new Date(cal.at).toLocaleTimeString())}</p>`:'');
+}
+function noteList(){const b=$('#nList');if(!b)return;
+  if(!M){b.innerHTML='<p class="empty">claude.ai에서 열면 Notion "HBI 회의록·회고" 데이터베이스의 최근 기록이 여기에 보입니다.</p>';return}
+  if(nl.err&&!nl.rows){b.innerHTML=`<p class="empty">${esc(errMsg(nl.err,NO))}</p>`;return}
+  if(!nl.rows){b.innerHTML='<p class="empty">불러오는 중…</p>';return}
+  b.innerHTML=nl.rows.length?`<table class="stack"><thead><tr><th>날짜</th><th>회의명</th><th>유형</th><th>상태</th><th>요약</th></tr></thead><tbody>${nl.rows.map(r=>`<tr><td style="white-space:nowrap">${esc(r['date:날짜:start']||'')}</td><td>${safeUrl(r.url)?`<a href="${esc(r.url)}">${esc(r['회의명']||'(제목 없음)')}</a>`:esc(r['회의명']||'')}</td><td>${esc(r['유형']||'')}</td><td>${esc(r['상태']||'')}</td><td>${esc(r['요약']||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">아직 저장된 회의록이 없습니다.</p>';
+}
+function recCard(){const c=$('#recCard');if(!c)return;const a=Array.isArray,o=mout;
+  c.innerHTML=`${prepOut||prepBusy?`<div class="ev" style="margin:0 0 18px"><h3>회의 준비${sel?': '+esc(sel.summary||''):''}</h3><div class="out" id="prepOut" style="background:none;padding:6px 0">${esc(prepOut||'Claude가 준비 자료를 만드는 중…')}</div>
+   ${prepOut&&!prepBusy?`<div class="bar"><button class="b s" id="prepCopy">복사</button>${M&&sel?`<button class="b s" id="prepCal" ${wbusy?'disabled':''}>캘린더 일정 설명에 붙이기</button>`:''}<button class="b s" id="prepClose">닫기</button></div>`:''}</div>`:''}
+  <h2>회의 기록·회고</h2><p class="en">${sel?'선택한 일정: '+esc(sel.summary||'')+' ('+esc(fmtWhen(sel))+')':'일정을 고르거나 직접 입력하세요.'}</p>
+  <div class="form"><label>회의명<input id="rTitle" value="${esc(rec.title)}"></label><label>날짜<input type="date" id="rDate" value="${esc(rec.date)}"></label>
+   <label>상대<input id="rWho" value="${esc(rec.who)}" placeholder="예: Mr. Chowdhury (은행)"></label><label>유형<select id="rType">${TYPES.map(t=>`<option ${t===rec.type?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  <label class="k" for="rNotes">회의 메모 (한국어·영어 섞여도 됩니다)</label>
+  <div class="row" style="margin-top:4px"><textarea id="rNotes" rows="6" placeholder="누가 무슨 말을 했는지, 결정된 것, 할 일, 아쉬웠던 점을 자유롭게 적으세요.">${esc(rec.notes)}</textarea>${D?'<button class="ic" id="rMic" aria-label="말해서 입력">🎤</button>':''}</div>
+  <div class="bar" style="margin-top:10px">${S?`<button class="b p" id="mRun" ${mbusy?'disabled':''}>${mbusy?'정리 중…':'Claude로 회의록·회고 정리'}</button>`:'<span class="note">claude.ai에서 열면 Claude가 정리해 줍니다.</span>'}${o?'<button class="b s" id="mClear">새 회의록</button>':''}</div>
+  ${o?`<div class="ev">
+   <h3>요약</h3><p>${esc(o.summary)}</p>
+   ${a(o.decisions)&&o.decisions.length?`<h3>결정 사항</h3><ul>${o.decisions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${a(o.actions)&&o.actions.length?`<h3>액션아이템</h3>${o.actions.map((x,i)=>`<label class="act"><input type="checkbox" data-act="${i}" ${actSel[i]?'checked':''} ${/^\d{4}-\d\d-\d\d$/.test(x.due||'')?'':'disabled'}> <span><b>${esc(x.task)}</b> <span class="k">${esc(x.owner||'담당 미정')} · ${esc(x.due||'기한 없음')}</span></span></label>`).join('')}<p class="note">체크한 항목은 기한 날짜에 캘린더 일정으로 등록할 수 있어요 (기한이 있는 항목만).</p>`:''}
+   ${o.retro?`<h3>회고</h3><div class="biz">${[['잘된 점','good'],['개선할 점','improve'],['배운 점','learned']].map(([n,k])=>`<div><b>${n}</b><ul>${(a(o.retro[k])?o.retro[k]:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+   ${a(o.next_agenda)&&o.next_agenda.length?`<h3 style="margin-top:12px">다음 회의 안건</h3><ul>${o.next_agenda.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${a(o.english)&&o.english.length?`<h3>후속 대화용 영어 표현</h3>${o.english.map(x=>`<div class="kx"><div><div class="t">${esc(x.en)}</div><div class="k">${esc(x.ko)}</div></div><button class="ic" data-play="${esc(x.en)}" aria-label="듣기">▶</button></div>`).join('')}`:''}
+   ${o.followup_email?`<h3 style="margin-top:12px">후속 영문 메일 초안</h3><pre>${esc(o.followup_email)}</pre><button class="b s" id="mailCopy">메일 복사</button>`:''}
+   <div class="bar" style="margin-top:16px">${M?`<button class="b p" id="nSave" ${wbusy||saved?'disabled':''}>${saved?'✓ Notion에 저장됨':'Notion에 저장'}</button>
+    ${saved&&sel?`<button class="b" id="calLink" ${wbusy?'disabled':''}>캘린더 일정에 회의록 링크 넣기</button>`:''}
+    ${saved?`<button class="b" id="calAct" ${wbusy||!Object.values(actSel).some(Boolean)?'disabled':''}>체크한 액션 캘린더 등록</button>`:''}`:'<span class="note">claude.ai에서 열면 Notion·캘린더에 저장할 수 있어요.</span>'}</div>
+   ${saved&&safeUrl(saved.url)?`<p><a href="${esc(saved.url)}">Notion에서 회의록 열기 →</a></p>`:''}${wmsg?`<p class="note" role="status">${esc(wmsg)}</p>`:''}</div>`:''}`;
+}
+function grab(){const g=id=>($('#'+id)||{}).value;if(!$('#rTitle'))return;rec={title:g('rTitle')||'',date:g('rDate')||'',who:g('rWho')||'',type:g('rType')||'기타',notes:g('rNotes')||''}}
+function pick(i,mode){const x=cal.ev&&cal.ev[i];if(!x)return;grab();if(!sel||sel.id!==x.id){mout=null;saved=null;actSel={};wmsg=''}sel=x;
+  const s=evStart(x);rec.title=x.summary||'';rec.date=s.slice(0,10);rec.who=evWho(x);if(mode==='prep')runPrep();else{prepOut=prepOut&&!prepBusy?prepOut:'';calList();recCard();$('#rNotes')?.focus()}}
+async function runPrep(){if(!S){prepOut='claude.ai에서 열면 Claude가 회의 준비 자료를 만들어 줍니다.';recCard();return}if(prepBusy)return;prepBusy=true;prepOut='';calList();recCard();const x=sel;
+  const desc=String(x.description||'').replace(/<[^>]+>/g,' ').slice(0,1500);
+  try{const r=await S(`You are a meeting-prep coach for Jay Kim, Korean country manager setting up HBI Bangladesh (trading, manufacturing, construction/energy, RMG). Prepare him for this calendar meeting. Write in Korean, except English sentences.
+Title: ${x.summary||''}
+When: ${fmtWhen(x)}  Location: ${x.location||''}
+Attendees: ${evWho(x)||'(unknown)'}
+Description: ${desc}
+Course lessons in his app: ${L.map(l=>l.t).join(', ')}
+Output, under 350 words: 1) 회의 목적과 내가 얻어야 할 것 (추정이면 추정이라고) 2) 준비물 체크리스트 3) 예상 질문 5개와 짧은 영어 답변 4) 꼭 쓸 영어 표현 5개 5) 미리 연습하면 좋은 앱 레슨 1~2개 (위 목록의 정확한 제목). Do not invent facts about the attendees.`,{cache:false,onText:({text})=>{const o=$('#prepOut');if(o)o.textContent=text}});
+   prepOut=r.text;}catch(e){prepOut=e&&e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'준비 자료를 만들지 못했어요. 다시 시도해 주세요.'}
+  prepBusy=false;if(sec==='schedule'){grab();recCard();calList()}}
+async function runMin(){grab();if(!S||mbusy)return;if(!rec.notes.trim()){$('#rNotes')?.focus();return}mbusy=true;mout=null;saved=null;actSel={};wmsg='';recCard();
+  try{let v=await S.json(`You are the meeting secretary for HBI Bangladesh, a Korean company setting up in Dhaka (businesses: trading/distribution, manufacturing, construction-infrastructure-energy, RMG garments). Today is ${ymd(new Date())}.
+Meeting: ${rec.title||'(untitled)'} | date ${rec.date||'unknown'} | with ${rec.who||'unknown'} | type ${rec.type}.
+Turn the raw notes below (Korean/English mixed) into minutes and a retrospective. Never invent facts; if an owner or due date is not in the notes, use "". Resolve relative dates like "next Tuesday" against the meeting date.
+Return only JSON: {"summary":"Korean, 2-3 sentences","decisions":["Korean"],"actions":[{"task":"Korean","owner":"name or empty","due":"YYYY-MM-DD or empty"}],"retro":{"good":["Korean"],"improve":["Korean"],"learned":["Korean"]},"next_agenda":["Korean"],"english":[{"en":"useful simple English sentence for following up with this counterpart","ko":"Korean meaning"}],"followup_email":"short, simple, polite English follow-up email to the counterpart restating decisions and actions, with a subject line"}
+Notes:
+${rec.notes}`,{cache:false});
+   if(typeof v==='string')v=JSON.parse(v);mout=v||{};(mout.actions||[]).forEach((x,i)=>{if(/^\d{4}-\d\d-\d\d$/.test(x.due||''))actSel[i]=true})}
+  catch(e){wmsg=e&&e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'정리하지 못했어요. 다시 시도해 주세요.';mout=null}
+  mbusy=false;if(sec==='schedule'){recCard();if(!mout&&wmsg){const c=$('#recCard');const p=document.createElement('p');p.className='note';p.textContent=wmsg;c.appendChild(p)}}}
+function md(){const o=mout,a=x=>Array.isArray(x)?x:[],li=x=>a(x).map(s=>'- '+String(s).replace(/\n/g,' ')).join('\n')||'- 없음';
+  return [`## 요약`,String(o.summary||''),``,`## 결정 사항`,li(o.decisions),``,`## 액션아이템`,a(o.actions).map(x=>`- [ ] ${x.task}${x.owner?' — '+x.owner:''}${x.due?' — '+x.due:''}`).join('\n')||'- 없음',``,
+  `## 회고`,`### 잘된 점`,li(o.retro&&o.retro.good),`### 개선할 점`,li(o.retro&&o.retro.improve),`### 배운 점`,li(o.retro&&o.retro.learned),``,`## 다음 회의 안건`,li(o.next_agenda),``,
+  `## 영어 표현 메모`,a(o.english).map(x=>`- ${x.en} (${x.ko})`).join('\n')||'- 없음',``,`## 후속 영문 메일 초안`,...String(o.followup_email||'').split('\n').map(s=>s?'> '+s:'>'),``,`## 원본 메모`,...rec.notes.split('\n').map(s=>s?'> '+s:'>')].join('\n')}
+async function saveNotion(){grab();if(!M||!mout||wbusy||saved)return;wbusy=true;wmsg='Notion에 저장하는 중…';recCard();
+  const n=(mout.actions||[]).length,props={'회의명':(rec.title||'회의').slice(0,200),'상대':rec.who.slice(0,1900),'유형':TYPES.includes(rec.type)?rec.type:'기타','요약':String(mout.summary||'').slice(0,1900),'액션 수':n,'상태':n?'후속 진행':'완료'};
+  if(/^\d{4}-\d\d-\d\d$/.test(rec.date)){props['date:날짜:start']=rec.date;props['date:날짜:is_datetime']=0}
+  if(sel&&safeUrl(sel.htmlLink))props['캘린더 링크']=sel.htmlLink;
+  try{const r=await M.callTool(NO,'notion-create-pages',{parent:{data_source_id:DS},allow_async:false,pages:[{properties:props,icon:'📝',content:md()}]});
+   const p=r.payload||{},u=(p.pages&&p.pages[0]&&p.pages[0].url)||(JSON.stringify(p).match(/https:\/\/[^"\s]*notion[^"\s]*/)||[])[0]||'';saved={url:u};wmsg='Notion "HBI 회의록·회고"에 저장했어요.';M.invalidate(NO).catch(()=>{})}
+  catch(e){wmsg=(['server_unavailable','upstream_error','tool_error'].includes(e&&e.code)?'저장 결과를 확인하지 못했어요. Notion에서 먼저 확인한 뒤 필요하면 다시 누르세요. ':'')+errMsg(e,NO)}
+  wbusy=false;if(sec==='schedule')recCard()}
+async function linkCal(){if(!M||!sel||!saved||wbusy)return;wbusy=true;wmsg='캘린더 일정을 수정하는 중…';recCard();
+  const old=String(sel.description||'');
+  try{await M.callTool(GC,'update_event',{eventId:sel.id,description:(old?old+'\n\n':'')+'📝 회의록·회고: '+(saved.url||'Notion "HBI 회의록·회고"'),notificationLevel:'NONE'});sel.description=(old?old+'\n\n':'')+'📝 회의록·회고: '+saved.url;wmsg='캘린더 일정 설명에 회의록 링크를 넣었어요.';M.invalidate(GC).catch(()=>{})}
+  catch(e){wmsg=errMsg(e,GC)}wbusy=false;if(sec==='schedule')recCard()}
+async function addActs(){if(!M||!mout||wbusy)return;const acts=(mout.actions||[]).map((x,i)=>[x,i]).filter(([x,i])=>actSel[i]&&/^\d{4}-\d\d-\d\d$/.test(x.due||''));if(!acts.length)return;
+  wbusy=true;let ok=0,fail='';wmsg='캘린더에 등록하는 중…';recCard();
+  for(const[x,i]of acts){const d=new Date(x.due+'T00:00:00');d.setDate(d.getDate()+1);
+   try{await M.callTool(GC,'create_event',{summary:`[HBI 액션] ${x.task}${x.owner?' — '+x.owner:''}`.slice(0,250),startTime:x.due+'T00:00:00',endTime:ymd(d)+'T00:00:00',allDay:true,description:`회의: ${rec.title}\n회의록: ${saved&&saved.url||''}`,availability:'AVAILABILITY_FREE'});ok++;actSel[i]=false}
+   catch(e){fail=errMsg(e,GC);break}}
+  wmsg=`액션 ${ok}건을 캘린더에 등록했어요.`+(fail?' 중단됨: '+fail:'');wbusy=false;M.invalidate(GC).catch(()=>{});if(sec==='schedule')recCard()}
+let rmB='';
+$('#other').addEventListener('click',e=>{if(sec!=='schedule')return;const t=e.target;
+  const cr=t.closest('[data-cr]');if(cr){calRange=cr.dataset.cr;document.querySelectorAll('[data-cr]').forEach(b=>b.classList.toggle('on',b===cr));watchCal();calList();return}
+  if(t.id==='calRe'||t.id==='calRe2'){if(M)M.invalidate(GC,'list_events').catch(()=>{});watchCal();calList();return}
+  const pp=t.closest('[data-prep]');if(pp){pick(+pp.dataset.prep,'prep');return}
+  const rr=t.closest('[data-rec]');if(rr){pick(+rr.dataset.rec,'rec');return}
+  if(t.id==='mRun')runMin();if(t.id==='nSave')saveNotion();if(t.id==='calLink')linkCal();if(t.id==='calAct')addActs();
+  if(t.id==='mClear'){mout=null;saved=null;actSel={};wmsg='';sel=null;rec={title:'',date:ymd(new Date()),who:'',type:'사내',notes:''};recCard();calList()}
+  if(t.id==='prepClose'){prepOut='';grab();recCard()}if(t.id==='prepCopy')copy(prepOut,t);if(t.id==='mailCopy')copy(String(mout.followup_email||''),t);
+  if(t.id==='prepCal'&&sel&&!wbusy){(async()=>{wbusy=true;grab();recCard();const old=String(sel.description||'');
+   try{await M.callTool(GC,'update_event',{eventId:sel.id,description:(old?old+'\n\n':'')+'🧭 회의 준비 (HBI 코스)\n'+prepOut.slice(0,3500),notificationLevel:'NONE'});sel.description=old+'\n\n🧭 회의 준비\n'+prepOut;wmsg='준비 자료를 캘린더 일정 설명에 붙였어요.'}catch(err){wmsg=errMsg(err,GC)}
+   wbusy=false;if(sec==='schedule'){recCard();const c=$('#recCard'),p=document.createElement('p');p.className='note';p.textContent=wmsg;c.prepend(p)}})()}
+  if(t.id==='rMic'&&D){const i=$('#rNotes');if(t.classList.contains('on')){D.stop().catch(()=>{});return}hush();rmB=i.value?i.value.trim()+'\n':'';micTarget='rNotes';mB=rmB;mF='';D.start().catch(()=>{})}
+});
+$('#other').addEventListener('change',e=>{const a=e.target.closest('[data-act]');if(a){actSel[+a.dataset.act]=a.checked;const b=$('#calAct');if(b)b.disabled=wbusy||!Object.values(actSel).some(Boolean)}});
+$('#other').addEventListener('input',e=>{if(sec==='schedule'&&e.target.closest('#recCard'))grab()});
+
 /* ================= START ================= */
 {const h=location.hash.slice(1);if(SECS.includes(h))sec=h}
 render();
 cu('tts').then(t=>{if(!t)return;T=t;T.onLine(({id})=>mark(id||null));T.onState(({state})=>{if(state==='idle')mark(null)})});
-cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe()});
-cu('dictation').then(d=>{D=d;if(D)micInit();if((sec==='course'||sec==='meeting')&&tab==='rp')body()});
+cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe();if(sec==='schedule')recCard()});
+cu('dictation').then(d=>{D=d;if(D)micInit();if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='schedule')recCard()});
+cu('mcp').then(m=>{M=m;if(M){watchCal();watchNotes()}if(sec==='schedule')renderSched()});
 }
 </script>
 </body>
