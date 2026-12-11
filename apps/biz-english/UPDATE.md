@@ -20,3 +20,9 @@ Its source is `apps/biz-english/index.html` plus `audio/*.mp3`. Work on branch `
    files (at most 256 files per call). Keep the title "한백투자아카데미".
 7. Commit and push to `claude/optimistic-hypatia-qmthmh`.
 8. If anything fails, publish nothing broken: report what failed.
+
+## Add 2 fixed lessons each week (since 2026-12-11)
+- Append new `{tr:'c'|'m', ...}` entries to the END of `RAW` (never in the middle: ids follow position, and progress is saved by id).
+- New speakers: add a voice in `make_audio.py` (female names go in `F`).
+- Then run extract_texts.js → make_audio.py → update_aud.py and publish index.html plus the new audio files only.
+- Lessons, words, scripts and Q&A made with the in-app ✨ buttons live in each browser's localStorage (hbi-gen, hbi-genw, hbi-gens, hbi-kbqa); they are not in this file.

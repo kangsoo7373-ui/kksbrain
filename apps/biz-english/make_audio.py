@@ -3,11 +3,13 @@ import asyncio,json,os,edge_tts
 import sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 T=json.load(open(os.path.join(HERE,'texts.json')))
-F={'Nasrin','Shirin','Farzana'};
+F={'Nasrin','Shirin','Farzana','Sultana'};
 def voice(r):
     if r=='me':return 'en-US-GuyNeural'
     if r=='key':return 'en-US-AriaNeural'
     if r=='Laura':return 'en-GB-SoniaNeural'
+    if r=='Tan':return 'en-SG-WayneNeural'
+    if r=='Park':return 'en-US-ChristopherNeural'
     return 'en-IN-NeerjaNeural' if r in F else 'en-IN-PrabhatNeural'
 def fnv(s):
     h=0x811c9dc5;b=s.encode('utf-16-le')

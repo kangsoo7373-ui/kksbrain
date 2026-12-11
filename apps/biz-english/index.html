@@ -118,6 +118,7 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 
 .cert .logo{width:64px;height:64px}.cert h2{font-size:30px;letter-spacing:.2em;margin:10px 0 4px;color:#1b2a23}.cert .sub{letter-spacing:.16em;font-size:12px;color:#7a6630;font-weight:700}
 .cert .who{color:#1b2a23;font-size:28px;font-weight:800;margin:22px 0 6px;border-bottom:1px solid #b89b52;display:inline-block;padding:0 24px 4px}.cert p{color:#33443c;max-width:34em;margin:10px auto}
 .cert .sig{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:13px;color:#33443c}.cert .sig div{border-top:1px solid #8a7a50;padding-top:6px;min-width:10em}
+.genbox{display:flex;flex-direction:column;gap:6px;padding:12px;margin-bottom:12px;border:1px dashed var(--grn);border-radius:12px;background:var(--soft)}.genbox select,.genbox input{width:100%}
 .cert.locked{filter:grayscale(1);opacity:.55}.lockmsg{text-align:center;color:var(--mute);margin:12px 0 0}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.ring{width:96px;height:96px}.cert{padding:34px 18px}.cert h2{font-size:22px}}
 @media print{header,.secs,#meetTop,#lessons,#toast,.noprint{display:none!important}body{background:#fff}.wrap{padding:0}#other>*:not(.printme){display:none!important}.cert{filter:none;opacity:1}}
@@ -138,7 +139,7 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 
   <div class="fig" aria-label="회화 코스 레벨 진행 지도"><svg id="mapsvg"></svg></div>
 </header>
 <div class="secs" id="secs">
-  <a href="#home">아카데미 홈</a><a href="#news">실시간 동향</a><a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a><a href="#schedule">일정·회의록</a>
+  <a href="#home">아카데미 홈</a><a href="#news">실시간 동향</a><a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#video">영상 학습</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a><a href="#schedule">일정·회의록</a>
 </div>
 <div class="wrap">
   <div id="meetTop"></div>
@@ -420,7 +421,115 @@ k:`Today I'd like to agree on three things.|오늘 세 가지를 합의하고 �
 who does what|역할 분담
 We follow a strict anti-bribery policy.|엄격한 뇌물방지 정책을 따릅니다
 a realistic timeline with some buffer|여유를 둔 현실적 일정
-I'll send the minutes and action items today.|회의록과 액션아이템을 오늘 보내겠습니다`}
+I'll send the minutes and action items today.|회의록과 액션아이템을 오늘 보내겠습니다`},
+{tr:'c',lv:1,t:'수입 통관 진행 확인',en:'Checking on customs clearance',who:'Jamal',ai:'Jamal Uddin, owner of a C&F (clearing and forwarding) agency at Chittagong port handling HBI\'s first import of sewing machines; friendly but vague about dates and extra costs',
+scene:'치타공 항에 도착한 재봉기 컨테이너. 통관 대행사(C&F) 사장에게 진행 상황과 비용을 확인합니다.',
+goal:'통관 단계와 예상 날짜를 묻고, 추가 비용은 영수증이 있어야 지급한다고 말하고, 매일 진행 보고를 요청하기',
+d:`A|Hello, Jamal. This is Jay from HBI. I'm calling about our container of sewing machines.|안녕하세요, 자말. HBI의 제이입니다. 재봉기 컨테이너 건으로 전화했어요.
+Jamal|Hello, sir. The ship arrived yesterday. We are preparing the bill of entry now.|안녕하세요. 배는 어제 도착했고, 지금 수입신고서를 준비하고 있습니다.
+A|Good. What are the next steps, and when can we expect delivery to the factory?|좋네요. 다음 단계는 뭐고, 공장 배송은 언제쯤 될까요?
+Jamal|After assessment and duty payment, customs will inspect. Maybe five to seven days.|과세 평가와 관세 납부 뒤 세관 검사가 있습니다. 5~7일 정도요.
+A|I see. Could you send me the duty calculation before we pay?|알겠습니다. 납부 전에 관세 계산서를 보내 줄 수 있나요?
+Jamal|Of course. But sometimes there are extra costs at the port, sir.|물론입니다. 그런데 항구에서 가끔 추가 비용이 생깁니다.
+A|Understood. We'll pay any official charges, but only with a proper receipt.|이해합니다. 공식 비용은 내겠지만, 정식 영수증이 있을 때만 냅니다.
+Jamal|No problem. I will share every receipt.|문제없습니다. 영수증은 전부 공유하겠습니다.
+A|Thank you. Please send me a short update every evening until the container leaves the port.|고마워요. 컨테이너가 항구를 나갈 때까지 매일 저녁 짧게 진행 상황을 보내 주세요.
+Jamal|Yes, sir. I'll message you on WhatsApp.|네. 왓츠앱으로 보내겠습니다.`,
+k:`I'm calling about our container.|컨테이너 건으로 전화했습니다
+What are the next steps?|다음 단계는 무엇인가요?
+Could you send me the duty calculation?|관세 계산서를 보내 주실 수 있나요?
+only with a proper receipt|정식 영수증이 있을 때만
+Please send me a short update every evening.|매일 저녁 짧게 진행 상황을 보내 주세요`},
+{tr:'c',lv:3,t:'배당 송금 상담 (AB Bank)',en:'Planning a dividend remittance',who:'Sultana',ai:'Ms. Sultana Begum, relationship manager at the AB Bank PLC authorized dealer (AD) branch in Gulshan, Dhaka, advising HBI Bangladesh on remitting its first dividend to the Korean parent',
+scene:'첫 배당을 한국 본사로 보내려 합니다. AB Bank AD 지점 담당 RM과 필요 서류와 일정을 상담합니다.',
+goal:'송금 목적과 금액을 설명하고, 필요 서류와 세금 처리를 묻고, 처리 기간과 다음 단계를 확인하기',
+d:`Sultana|Good afternoon, Mr. Kim. How can I help you today?|안녕하세요. 오늘 무엇을 도와드릴까요?
+A|Good afternoon. We'd like to remit our first dividend to our parent company in Korea.|안녕하세요. 첫 배당을 한국 모회사로 송금하려고 합니다.
+Sultana|Congratulations. Which financial year is the dividend for?|축하드립니다. 어느 회계연도 배당인가요?
+A|For the year ended June 30. The board has already approved it.|6월 30일 결산 연도입니다. 이사회 승인은 이미 받았습니다.
+Sultana|Good. We'll need the audited financial statements, the board resolution and proof of tax payment.|좋습니다. 감사받은 재무제표, 이사회 결의서, 세금 납부 증명이 필요합니다.
+A|What about withholding tax on the dividend?|배당 원천세는 어떻게 되나요?
+Sultana|Tax must be deducted before remittance. Under the Korea treaty, the rate may be lower. Please confirm with your tax adviser.|송금 전에 원천세를 떼야 합니다. 한국과의 조세협정으로 세율이 낮아질 수 있으니 세무 자문사와 확인하세요.
+A|Understood. How long does the process usually take?|알겠습니다. 보통 처리 기간은 얼마나 걸리나요?
+Sultana|Once the documents are complete, about one to two weeks.|서류가 갖춰지면 1~2주 정도입니다.
+A|Great. Could you email me the full document checklist today?|좋습니다. 전체 서류 체크리스트를 오늘 메일로 보내 주시겠어요?`,
+k:`We'd like to remit our first dividend.|첫 배당을 송금하려고 합니다
+The board has already approved it.|이사회 승인은 이미 받았습니다
+audited financial statements|감사받은 재무제표
+withholding tax on the dividend|배당 원천세
+Could you email me the full document checklist?|전체 서류 체크리스트를 메일로 보내 주시겠어요?`},
+{tr:'c',lv:5,t:'투자자 대상 사업 설명',en:'Pitching HBI Bangladesh to an investor',who:'Tan',ai:'Mr. David Tan, partner at a Singapore-based fund that invests in South Asian manufacturing; sharp, asks about risk, returns and exit',
+scene:'싱가포르 펀드 파트너에게 HBI 방글라데시 사업을 설명하고 투자 관심을 확인하는 첫 미팅입니다.',
+goal:'사업을 한 문장으로 소개하고, 숫자로 기회를 보여주고, 리스크와 대응을 솔직히 말하고, 다음 단계(실사 자료)를 합의하기',
+d:`Tan|Thanks for coming, Mr. Kim. Tell me about HBI Bangladesh in one minute.|와 주셔서 감사합니다. HBI 방글라데시를 1분 안에 설명해 주세요.
+A|Sure. We are building a manufacturing and trading platform in Bangladesh, starting with garments and assembly for export.|네. 방글라데시에 제조·무역 플랫폼을 만들고 있고, 수출용 봉제와 조립부터 시작합니다.
+Tan|Why Bangladesh, and why now?|왜 방글라데시이고, 왜 지금인가요?
+A|Three reasons: competitive labour costs, duty-free access to Europe until 2029, and buyers moving orders from China.|세 가지입니다. 경쟁력 있는 인건비, 2029년까지 유럽 무관세, 그리고 중국에서 옮겨 오는 바이어 주문입니다.
+Tan|What are the main risks?|주요 리스크는 무엇인가요?
+A|Political protests, currency movements and compliance. We plan for each: buffer in schedules, currency scenarios and strict audits.|시위, 환율 변동, 컴플라이언스입니다. 일정 여유, 환율 시나리오, 엄격한 감사로 각각 대비합니다.
+Tan|How much are you raising, and what is the return?|얼마를 조달하고, 수익률은 어떤가요?
+A|We are raising ten million dollars. Our base case shows payback in about five years. I can share the model.|1천만 달러를 조달합니다. 기본 시나리오 회수 기간은 약 5년이고, 모델을 공유하겠습니다.
+Tan|Interesting. Please send the model and the market study.|흥미롭네요. 모델과 시장 조사 자료를 보내 주세요.
+A|I'll send them by Friday and suggest a call next week to go through the numbers.|금요일까지 보내고, 다음 주에 숫자를 함께 보는 통화를 제안드리겠습니다.`,
+k:`Let me tell you about it in one minute.|1분 안에 설명드리겠습니다
+Three reasons:|세 가지 이유가 있습니다
+We plan for each risk.|리스크마다 대비책이 있습니다
+Our base case shows payback in about five years.|기본 시나리오 회수 기간은 약 5년입니다
+I'll send them by Friday.|금요일까지 보내겠습니다`},
+{tr:'m',lv:2,t:'공장 안전위원회 회의',en:'Factory safety committee meeting',who:'팀장들',ai:'the factory safety committee of HBI Bangladesh: Mr. Hossain (production manager) and Shirin (a sewing-line worker representative). Speak as one of them each turn and start the reply with the speaker name, e.g. "Shirin: ..."',
+scene:'월례 안전위원회. 생산 매니저와 근로자 대표가 화재 훈련 결과와 개선 사항을 보고합니다.',
+goal:'회의 목적을 밝히고, 근로자 대표의 의견을 먼저 묻고, 개선 조치의 담당자와 기한을 정하기',
+d:`A|Good morning. The purpose of today's meeting is to review last week's fire drill.|안녕하세요. 오늘 회의 목적은 지난주 화재 훈련을 점검하는 것입니다.
+A|Shirin, as the workers' representative, could you share what workers noticed?|시린, 근로자 대표로서 직원들이 느낀 점을 말해 줄래요?
+Shirin|Yes, sir. Everyone left in four minutes, but the stairs on the third floor were crowded.|네. 모두 4분 안에 나왔지만 3층 계단이 붐볐습니다.
+A|Thank you. That's important. Mr. Hossain, what do you suggest?|고마워요. 중요한 내용이네요. 호세인 씨, 어떻게 하면 좋을까요?
+Hossain|We can open the second exit and mark the floor lines more clearly.|두 번째 비상구를 열고 바닥 대피선을 더 분명하게 표시할 수 있습니다.
+A|Good. Who will do it, and by when?|좋아요. 누가, 언제까지 하나요?
+Hossain|My team will finish by the end of next week.|저희 팀이 다음 주 말까지 마치겠습니다.
+A|Great. Let's run another drill after that and compare the time.|좋습니다. 그 뒤에 훈련을 한 번 더 하고 시간을 비교하죠.
+Shirin|Workers will be happy to hear that.|직원들이 들으면 좋아할 거예요.
+A|Thank you both. Safety is our first priority.|두 분 고마워요. 안전이 최우선입니다.`,
+k:`The purpose of today's meeting is ~.|오늘 회의 목적은 ~입니다
+Could you share what workers noticed?|직원들이 느낀 점을 말해 줄래요?
+Who will do it, and by when?|누가, 언제까지 하나요?
+Let's compare the time.|시간을 비교해 봅시다
+Safety is our first priority.|안전이 최우선입니다`},
+{tr:'m',lv:3,t:'월간 실적·예산 검토',en:'Monthly results and budget review',who:'Rafiq',ai:'Rafiq Islam, finance manager of HBI Bangladesh, presenting the monthly results; careful with numbers, a little shy to give bad news',
+scene:'월간 결산 회의. 재무 매니저가 매출·비용·현금 흐름을 보고하고, 예산 초과 항목을 함께 봅니다.',
+goal:'핵심 숫자를 확인하고, 예산 차이의 원인을 묻고, 다음 달 조치와 보고 형식을 합의하기',
+d:`A|Rafiq, let's start with the headline numbers for November.|라피크, 11월 핵심 숫자부터 시작하죠.
+Rafiq|Revenue was 42 million taka, five percent above budget.|매출은 4,200만 타카로 예산보다 5% 높았습니다.
+A|Nice. And costs?|좋네요. 비용은요?
+Rafiq|Costs were eight percent over budget, mainly because of overtime and diesel for the generator.|비용은 예산보다 8% 많았습니다. 주로 초과근무와 발전기 경유 때문입니다.
+A|I see. Was the overtime planned, or was it to catch up on delays?|그렇군요. 초과근무는 계획된 건가요, 지연을 만회하려던 건가요?
+Rafiq|Mostly to catch up on the late fabric delivery.|대부분 원단 입고 지연을 만회하려던 겁니다.
+A|Thanks for being clear. How is our cash position?|솔직하게 말해 줘서 고마워요. 현금 상황은 어떤가요?
+Rafiq|We have about three months of operating cash.|운영 자금이 약 3개월분 있습니다.
+A|Okay. Next month, please show budget versus actual on one page, with the top three gaps explained.|좋아요. 다음 달엔 예산 대비 실적을 한 장으로, 차이 큰 3개 항목 설명과 함께 보여 주세요.
+Rafiq|Understood. I'll prepare it that way.|알겠습니다. 그렇게 준비하겠습니다.`,
+k:`Let's start with the headline numbers.|핵심 숫자부터 시작하죠
+five percent above budget|예산보다 5% 높음
+Was it planned?|계획된 것이었나요?
+our cash position|현금 상황
+budget versus actual on one page|예산 대비 실적을 한 장으로`},
+{tr:'m',lv:5,t:'이사회 보고: 추가 투자 승인 요청',en:'Board update: asking for new investment',who:'이사회',ai:'the board of HBI: Chairman Park (cautious, focused on risk) and Mr. David Tan (investor director, focused on returns). Speak as one of them each turn and start the reply with the speaker name, e.g. "Tan: ..."',
+scene:'분기 이사회. 방글라데시 2단계 증설(봉제 라인 4개)에 필요한 추가 투자 승인을 요청합니다.',
+goal:'결론(요청 금액)을 먼저 말하고, 근거 숫자 3개를 제시하고, 리스크 질문에 답하고, 승인 조건을 정리하기',
+d:`A|Thank you, Chairman. My request today is approval for three million dollars to add four sewing lines.|감사합니다, 의장님. 오늘 요청은 봉제 라인 4개 증설을 위한 300만 달러 승인입니다.
+A|Three numbers support this: our lines are 95 percent booked, buyer orders are up 40 percent, and payback is about three years.|근거는 숫자 세 개입니다. 라인 가동 예약률 95%, 바이어 주문 40% 증가, 회수 기간 약 3년입니다.
+Park|What if orders fall next year?|내년에 주문이 줄면 어떻게 하나요?
+A|Good question. We'll invest in two stages. The second stage starts only if the first two lines are over 85 percent utilized.|좋은 질문입니다. 두 단계로 투자합니다. 첫 두 라인 가동률이 85%를 넘을 때만 2단계를 시작합니다.
+Tan|How will you manage currency risk?|환율 리스크는 어떻게 관리하나요?
+A|Our sales are in dollars and most costs are in taka, so a weaker taka actually helps our margin. We'll still review it every quarter.|매출은 달러, 비용은 대부분 타카라서 타카 약세는 오히려 마진에 도움이 됩니다. 그래도 분기마다 점검하겠습니다.
+Park|And compliance?|컴플라이언스는요?
+A|The new lines will pass a buyer audit before production starts.|새 라인은 생산 시작 전에 바이어 감사를 통과하도록 하겠습니다.
+Tan|I'm comfortable with a staged approval.|단계별 승인이라면 괜찮습니다.
+A|Thank you. To summarize: stage one approved now, stage two after the utilization check, with a report every quarter.|감사합니다. 정리하면 1단계는 지금 승인, 2단계는 가동률 확인 후, 그리고 분기마다 보고하겠습니다.`,
+k:`My request today is approval for ~.|오늘 요청은 ~에 대한 승인입니다
+Three numbers support this.|근거는 숫자 세 개입니다
+We'll invest in two stages.|두 단계로 투자하겠습니다
+a weaker taka helps our margin|타카 약세는 마진에 도움이 된다
+To summarize:|정리하면`}
 ];
 const L=RAW.map((l,i)=>({...l,id:(l.tr==='m'?'m':'l')+(i+1),
  lines:l.d.split('\n').map((s,j)=>{const[a,b,c]=s.split('|');return{s:a,en:b,ko:c,id:'x'+i+'-'+j}}),
@@ -607,7 +716,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done=store.get('hbi-done',{}),pref=store.get('hbi-pref',{ko:true,hide:false,rate:1,auto:true});
 const savePref=()=>store.set('hbi-pref',pref);
-const SECS=['home','news','course','meeting','words','bangladesh','ai-tools','schedule'];
+const SECS=['home','news','course','meeting','words','video','bangladesh','ai-tools','schedule'];
 let sec='course',cur=CL.find(l=>!done[l.id])||CL[0],tab='dlg',T=null,S=null,D=null,chats={},evals={},busy=false,nowId=null;
 let vcat=0,vq='',vcard=false,rsel=0,rout={},rbusy=false;
 const cu=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -628,7 +737,7 @@ function say(items){
   localSay(items)}
 let wsGen=0,wsUnlocked=false;
 /* recorded voice files (audio/<fnv>.mp3) for every fixed sentence: plays on phones where speech synthesis is blocked */
-const AUD=new Set('00531004 01213708 023d6a62 02cf691d 03e777c0 04f92e51 0503511a 0505dcce 05bc7c57 0601c25f 06919741 069a955a 084f1db8 086de4aa 0884d3e5 0a783244 0ac3958a 0b006a14 0b0177fe 0bc61abc 0dd720cd 0de8e862 0e7f9216 0e8186fa 0f0066c4 120b3c66 123b4c3a 12818917 131d4727 132d89cd 135f962e 14077afa 149a35d1 14e65984 160be1e6 1694a5ee 16af9172 16f9533d 18410021 1855ad8d 191b7e7c 1939ef3e 194befd0 19767865 1afb1fac 1b4f1b7e 1b6855a1 1b990473 1bcc3b6e 1c97c57c 1e57f057 214f0ae9 21a60a9c 223b2ce9 223f292f 22a9defc 22e3612e 2332c04b 23d25b45 2426a10f 245faadd 24805a67 24bb9b36 2542b9ec 25923273 25c54fc2 26ecbbe7 271b3d26 27f94cd2 299370cb 29983a66 2b9dcfde 2bdc2960 2c52ae07 2c570078 2c91e90d 2cd62741 2d4773ed 2dfdd326 2e3eacec 2e4d23c1 2e60ab9e 2f8d265a 2fdf6b56 308a92d1 3189f873 31a0926f 32220a7a 335eb9a8 356d48f6 35949cf2 3680bdd8 36acb412 371f8de9 380fced6 390ad698 39162ab8 39a6efd8 39c6aa31 3ac53674 3ad564f8 3ae8b931 3c275d9f 3c31c945 3c432545 3c847e72 3d7a89d5 3e4e5402 3e82fe09 3fea3885 407b8fa6 411247e4 412d6ab3 415265fa 42eb7609 43194439 43ed253d 441dfa1f 44ecdb13 45fa6a9b 49b59927 49b738ab 4a202966 4a7705df 4afd1f9d 4b361631 4b4b0a0c 4b6d34c7 4c195e24 4c1a58f6 4e6c1525 4e9089f2 4ed95817 4fd70b12 5064dc95 514993f9 514beca9 51bd1474 534395c9 5419bc8b 54540a1b 54d0cc69 55468692 56de5d9b 588b9abb 596e8a78 5b1526f1 5db8b14c 5e8f4e77 5eeb797c 61fa30bf 6269242b 62b06245 62f86bc7 63f14e9c 644e2cb1 651cacf7 6656eaf2 66878f43 676027c9 677752f6 6ab0e397 6b574ed5 6bc10522 6cdc0b0f 6f127ea9 70505ec7 7131640d 736cfa51 749c0fdc 757b5c06 76fd791a 77885bf0 7935455f 7b88417b 7c6f7fb3 7cd6a7a4 7d63c5fe 7d68df11 7da2b1fa 7e519431 7f2ecc6e 7fa14a00 80c449f6 8102b572 81e9a3ce 8233b032 82b69183 84178128 84c820c7 85099adb 87076517 890c8610 8bc199c7 8bfc4670 8c667454 8dae6ac2 8e1b0931 8fc1a3d5 8fc1f26a 905e7f57 914d16fa 918b0df8 91ca3126 92f05844 942dc4f5 94a91b5f 94e4e998 96d952a5 976016cb 9813ec1a 982d29db 9b35f758 9b8ab92c 9ba25b67 9ba96371 9c0523f0 9d70d3ed 9e0f0f09 9f9ddf8a a02db072 a0e583f2 a11904b6 a160c39c a1eaae12 a23b9430 a2470e74 a26f5541 a32a739b a4236555 a485ada4 a4a22db7 a5344cfd a5c57eae a6143e54 a85bf529 a976fef8 aa15e4ce ab4a4d03 ac37f7d0 acc438e2 ad9c6da6 adba2b46 ae64fdaf aead2f6c aecf6974 af99cae1 b16e4891 b215ff63 b34fa8d8 b3681bd0 b3b9cdfd b41b76ba b41e2d0f b46c0ed2 b70fc9d4 b7af0c71 b7c23e4f b7c7031b b85a191a b86d3ff0 b91ca6e1 bce5b53d bda3a8f7 be0f73c7 beac817e bf739195 c0a95235 c0e2f364 c0e49b87 c11bd4b5 c12b41c9 c257bcdb c2eb100e c30807ab c30e368f c32eba9a c36e4201 c3ab315a c4c65aee c4f667ef c58fb57d c5e9c4d9 c5f90c66 c6200dd5 c77bb7b7 c7d5ead9 c8a46853 c8c77c54 c9aaf61b ca8ede61 ca9c1b66 cb8a219b ccf057de cd93bc49 cdd7fc6f ceab979d cf2d8396 cf7f82d0 cfdd1903 d1a13dca d2185d50 d2d79b59 d50aa20f d658896d d6698635 d6a2b8a5 d73331b2 d76cb94c d81b1c2c d81c6d3a d951b2e9 dc3c6952 dc4a4c25 dd036ca5 dde179e6 dea4a2b1 ded5c0de df81ecde dff35a91 e00a664a e09b02cd e1098b11 e11027f7 e1a23524 e4bf3da2 e8a5830d e8b662e4 e8e5558a e9032120 ea49b943 ea54d314 eacde5ec edc1b6d4 edd280d3 ef052a70 ef28d026 ef79d559 f0057b07 f0241be2 f0531e2f f48346b2 f5531f6e f55c8aae f5a34fc4 f7823964 f95df613 f96b3f8a f9b33a5a fa722c01 faa5887f fc006db2 fc12103c fe7c0d7d ff4a970b'.split(' '));
+const AUD=new Set('00531004 010503cc 01213708 023d6a62 02cf691d 03e777c0 0420f1a5 0472372d 04f92e51 0503511a 0505dcce 05bc7c57 0601c25f 06919741 069a955a 084f1db8 086de4aa 0884d3e5 097268fe 0a783244 0ac3958a 0b006a14 0b0177fe 0bc61abc 0c36dae3 0cdf4a27 0d1637ed 0dd720cd 0de8e862 0e7f9216 0e8186fa 0f0066c4 120b3c66 123b4c3a 12818917 131d4727 132d89cd 134c933f 135f962e 138c12c3 13ae93dc 14077afa 149a35d1 14e65984 160be1e6 1694a5ee 16af9172 16f9533d 18410021 1855ad8d 191b7e7c 1939ef3e 194befd0 19767865 1afb1fac 1b4f1b7e 1b6855a1 1b990473 1bcc3b6e 1c753058 1c97c57c 1e4cdd86 1e57f057 214f0ae9 21a60a9c 223b2ce9 223f292f 22a9defc 22de1c51 22e3612e 2332c04b 23d25b45 2426a10f 245faadd 24805a67 24bb9b36 2542b9ec 25923273 25c54fc2 26ecbbe7 271b3d26 27f94cd2 283c9f37 2862318c 28a4afe3 299370cb 29983a66 2b9dcfde 2bdc2960 2c52ae07 2c570078 2c91e90d 2cb3b416 2cd62741 2d4773ed 2dfdd326 2e3eacec 2e4d23c1 2e60ab9e 2f037c57 2f8d265a 2fdf6b56 308a92d1 3189f873 31a0926f 32220a7a 329fc2e0 3331d888 335eb9a8 350949fb 356d48f6 35949cf2 3680bdd8 36acb412 371f8de9 380fced6 390ad698 39162ab8 39a6efd8 39c6aa31 3ac53674 3ad564f8 3ae8b931 3c275d9f 3c31c945 3c432545 3c847e72 3d7a89d5 3e4e5402 3e82fe09 3eb12bcf 3f416123 3fea3885 407b8fa6 411247e4 412d6ab3 415265fa 42eb7609 43194439 435db34c 43ed253d 441dfa1f 444f45e4 44ecdb13 45fa6a9b 468eaa80 4818e6ed 4848ef12 48da3065 49b59927 49b738ab 4a202966 4a22daa1 4a7705df 4afd1f9d 4b361631 4b4b0a0c 4b6d34c7 4c195e24 4c1a58f6 4e6c1525 4e9089f2 4ed95817 4fd70b12 5064dc95 514993f9 514beca9 51bd1474 52accc12 534395c9 5419bc8b 54540a1b 54d0cc69 55468692 562f3b22 56de5d9b 588b9abb 596e8a78 5b1526f1 5b352524 5db8b14c 5e8f4e77 5eeb797c 5fb37e73 61fa30bf 6269242b 62b06245 62f86bc7 63f14e9c 644e2cb1 651cacf7 6656eaf2 665ab756 66878f43 676027c9 677752f6 6892ddf5 6ab0e397 6b574ed5 6bc10522 6cdc0b0f 6d32467a 6da99cdb 6db8e663 6f127ea9 6f2e685d 70505ec7 7131640d 7273d0cb 736cfa51 73aaeadf 749c0fdc 757b5c06 75a96653 76fd791a 77885bf0 7935455f 7b88417b 7c6f7fb3 7cd6a7a4 7d63c5fe 7d68df11 7da2b1fa 7e519431 7f2ecc6e 7fa14a00 80c449f6 8102b572 811a3948 81e4e691 81e9a3ce 8233b032 82a4ba68 82b69183 84178128 848f1343 84c820c7 85099adb 87076517 890c8610 8ae306d0 8bc199c7 8bfc4670 8c667454 8d462b8e 8dae6ac2 8e1b0931 8fc1a3d5 8fc1f26a 905e7f57 914d16fa 918b0df8 91ca3126 9288f764 92f05844 93ec6c7b 942dc4f5 94a91b5f 94e4e998 96d952a5 976016cb 9813ec1a 982d29db 988d2e83 9b35f758 9b8ab92c 9ba25b67 9ba96371 9bafabe9 9c0523f0 9c602f9a 9d643475 9d70d3ed 9e0f0f09 9f9ddf8a a02db072 a0e583f2 a11904b6 a160c39c a1eaae12 a23b9430 a2470e74 a26f5541 a32a739b a4236555 a485ada4 a4a22db7 a5344cfd a5c57eae a6143e54 a6af684f a85bf529 a976fef8 aa15e4ce ab4a4d03 ac37f7d0 ac72a3e4 acc438e2 ad9c6da6 adba2b46 ae64fdaf aead2f6c aecf6974 af42a304 af99cae1 b0add941 b16e4891 b198612a b215ff63 b34fa8d8 b3681bd0 b3b9cdfd b41b76ba b41e2d0f b4303323 b46c0ed2 b4e0bd3e b50a6916 b6f50048 b70fc9d4 b7af0c71 b7c23e4f b7c7031b b85a191a b86d3ff0 b91ca6e1 ba83b5b9 bce5b53d bd2a1bf8 bda3a8f7 be0f73c7 beac817e bf739195 c0a95235 c0e2f364 c0e49b87 c11bd4b5 c12b41c9 c257bcdb c2eb100e c30807ab c30e368f c32eba9a c36e4201 c3ab315a c4c65aee c4f667ef c58fb57d c5e9c4d9 c5f90c66 c6200dd5 c637fc7a c67923d8 c77bb7b7 c7d5ead9 c8a46853 c8c77c54 c9aaf61b ca8ede61 ca9c1b66 cb8a219b cc18155d ccf057de cd93bc49 cdd7fc6f ceab979d cf2d8396 cf7f82d0 cfdd1903 d1a13dca d2185d50 d2d79b59 d50aa20f d658896d d6698635 d6a2b8a5 d6b73d8c d73331b2 d76cb94c d81b1c2c d81c6d3a d951b2e9 d96bc32a dc3c6952 dc4a4c25 dd036ca5 dd268b4f dd80e2c9 dda3b7a4 dde179e6 dea4a2b1 ded5c0de dee0daa9 df81ecde dff35a91 e00a664a e09b02cd e1098b11 e11027f7 e1a23524 e38f6a88 e4bf3da2 e53e16d2 e839f7a1 e8a5830d e8b662e4 e8e5558a e9032120 e961a3c6 e9bcbfe8 ea23889c ea49b943 ea54d314 eacde5ec edc1b6d4 edd280d3 ee5dff25 ef052a70 ef28d026 ef79d559 f0057b07 f0241be2 f0531e2f f0fd5a2b f42006b2 f48346b2 f5531f6e f55c8aae f5a34fc4 f5f4fdaf f7823964 f8795950 f95df613 f96b3f8a f9b33a5a fa3dec47 fa722c01 faa5887f fc006db2 fc12103c fd0f0cdc fe7c0d7d fed49576 ff4a970b ff4c4976'.split(' '));
 function fnv(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 const hasAud=t=>AUD.has(fnv(String(t)));
 let audEl=null;
@@ -752,15 +861,16 @@ document.addEventListener('click',e=>{if(sec!=='news')return;const t=e.target;
 /* ================= ACADEMY HOME ================= */
 /* UPDATES: newest first. The weekly update task adds one entry per run: {d:'YYYY-MM-DD',t:'title',x:'what changed'} */
 const UPDATES=[
+ {d:'2026-12-11',t:'과정 확장 · 영상 학습 탭',x:'회화 레슨 3개(통관, AB Bank 배당 송금, 투자자 피치)와 회의 레슨 3개(안전위원회, 월간 실적, 이사회 투자 승인) 추가. 모든 과정에 ✨ 버튼: 누를 때마다 Claude가 새 레슨·단어 10개·쉐도잉 스크립트·지식 Q&A를 만들어 쌓습니다. 영상 학습 탭 신설.'},
  {d:'2026-12-11',t:'실시간 동향 탭',x:'경제·환율, 노무·봉제, 세무, 투자·BIDA, 에너지, 한국 관련 최신 뉴스를 열 때마다 불러오고, Claude가 사장단 보고용 브리핑으로 요약.'},
  {d:'2026-12-10',t:'한백투자아카데미 개편',x:'아카데미 홈, 4개 학기 과정, 수료증 추가. 모든 대화에 녹음 음성(355문장) 적용. 배당 송금 은행으로 AB Bank(AD 지점) 반영.'},
  {d:'2026-12-10',t:'일정·회의록 연동',x:'Google 캘린더 회의 준비 → Claude 회의록·회고 → Notion "HBI 회의록·회고" 저장.'},
  {d:'2026-12-09',t:'방글라데시 과정 v2',x:'15개 회화 레슨, 회의 영어, 필수 단어, 방글라데시 지식 10개 항목, AI 업무 도구.'}];
 const TERMS=[
- {no:'1학기',t:'현지 적응',d:'첫 출근, 스몰토크, 채용 면접, 업무 지시',lv:[0,1]},
+ {no:'1학기',t:'현지 적응',d:'첫 출근, 스몰토크, 채용 면접, 업무 지시, 수입 통관',lv:[0,1]},
  {no:'2학기',t:'현장 운영',d:'공장 안전 점검, 생산 지연, 임금·초과근무',lv:[2]},
- {no:'3학기',t:'금융·행정',d:'법인 계좌, 신용장, BIDA 워크퍼밋, 세무, 감독관 점검',lv:[3,4]},
- {no:'4학기',t:'협상·딜',d:'바이어 컴플라이언스, 태양광 EPC, 유통 조건 협상',lv:[5]}];
+ {no:'3학기',t:'금융·행정',d:'법인 계좌, 신용장, 배당 송금, BIDA 워크퍼밋, 세무, 감독관 점검',lv:[3,4]},
+ {no:'4학기',t:'협상·딜',d:'바이어 컴플라이언스, 태양광 EPC, 유통 협상, 투자자 피치',lv:[5]}];
 let learner=localStorage.getItem('hbi-name')||'Jay Kim';
 const termLs=t=>CL.filter(l=>t.lv.includes(l.lv));
 function ringSvg(p){const r=48,C=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="전체 진도 ${Math.round(p*100)}%"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--soft)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--grn)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${Math.round(p*100)}%</text></svg>`}
@@ -777,8 +887,9 @@ function renderHome(){
   <a class="card" href="#news" style="display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;border-left:6px solid var(--red)"><div><b style="font-size:18px">📡 지금 방글라데시는? · 실시간 동향</b><div class="en">경제·환율, 노무·봉제, 세무, 투자, 에너지, 한국 관련 최신 뉴스와 Claude 브리핑</div></div><span class="b p">열기 →</span></a>
   <div><h2>정규 과정</h2><div class="terms">${TERMS.map(term).join('')}</div></div>
   <div><h2>특별·교양·실무 과정</h2><div class="terms">
-   <div class="term ${mk===ML.length?'done':''}"><span class="no">특별과정</span><h3>회의 영어</h3><p>주간 경영회의 진행, 합작 파트너 회의, 회의 표현집</p><div class="bar2"><i style="width:${mk/ML.length*100}%"></i></div><div class="meta"><span>레슨 ${mk} / ${ML.length}</span><a class="b s" href="#meeting">열기</a></div></div>
+   <div class="term ${mk===ML.length?'done':''}"><span class="no">특별과정</span><h3>회의 영어</h3><p>주간 경영회의, 안전위원회, 월간 실적, 이사회 투자 승인, 합작 파트너 회의, 회의 표현집</p><div class="bar2"><i style="width:${mk/ML.length*100}%"></i></div><div class="meta"><span>레슨 ${mk} / ${ML.length}</span><a class="b s" href="#meeting">열기</a></div></div>
    <div class="term"><span class="no">교양</span><h3>필수 단어 · 방글라데시 지식</h3><p>업무 단어 ${V.reduce((a,c)=>a+c.w.length,0)}개, 설립·노무·세무·외환·법무·컴플라이언스 정리</p><div class="meta"><span></span><span><a class="b s" href="#words">단어</a> <a class="b s" href="#bangladesh">지식</a></span></div></div>
+   <div class="term"><span class="no">✨ 성장형</span><h3>누를 때마다 늘어나는 과정</h3><p>Claude가 새 회화·회의 레슨, 단어, 쉐도잉 스크립트를 계속 만들어 쌓습니다. 지금까지 레슨 ${G.length}개 · 단어 ${GWS.size}개 · 스크립트 ${SCR.length}개 추가</p><div class="meta"><span></span><span><a class="b s" href="#course">새 레슨</a> <a class="b s" href="#video">영상 학습</a></span></div></div>
    <div class="term"><span class="no">교양</span><h3>AI 업무 도구</h3><p>리포트·번역·회의 정리에 바로 쓰는 AI 도구와 실습 레시피</p><div class="meta"><span></span><a class="b s" href="#ai-tools">열기</a></div></div>
    <div class="term"><span class="no">실무</span><h3>일정·회의록</h3><p>Google 캘린더 회의 준비 → Claude 회의록·회고 → Notion 저장</p><div class="meta"><span></span><a class="b s" href="#schedule">열기</a></div></div>
   </div></div>
@@ -809,24 +920,24 @@ function render(){
   drawMap();
   const isL=sec==='course'||sec==='meeting';
   $('#lessons').style.display=isL?'':'none';$('#meetTop').innerHTML='';$('#other').innerHTML='';
-  if(isL){const pool=sec==='course'?CL:ML;if(!pool.includes(cur))cur=pool[0];if(sec==='meeting')renderMeetTop();renderNav();renderLesson()}
-  else if(sec==='home')renderHome();else if(sec==='news')renderNews();else if(sec==='words')renderWords();else if(sec==='bangladesh')renderKB();else if(sec==='schedule'){if(!rec.date)rec.date=ymd(new Date());renderSched()}else renderAI();
+  if(isL){const pool=poolOf();if(!pool.includes(cur))cur=pool[0];if(sec==='meeting')renderMeetTop();renderNav();renderLesson()}
+  else if(sec==='home')renderHome();else if(sec==='news')renderNews();else if(sec==='words')renderWords();else if(sec==='video')renderVideo();else if(sec==='bangladesh')renderKB();else if(sec==='schedule'){if(!rec.date)rec.date=ymd(new Date());renderSched()}else renderAI();
 }
 
 /* ================= LESSONS ================= */
 function renderNav(){
-  const pool=sec==='course'?CL:ML;
-  $('#nav').innerHTML=(sec==='course'?LV.map((v,i)=>`<div class="lv">${i+1}. ${v.n} · ${v.e}</div>`+pool.filter(l=>l.lv===i).map(btn).join('')).join(''):`<div class="lv">회의 롤플레이</div>`+pool.map(btn).join(''));
-  function btn(l){return`<button data-id="${l.id}" class="${l===cur?'on':''} ${done[l.id]?'done':''}"><span class="dot">${done[l.id]?'✓':''}</span>${esc(l.t)}</button>`}
+  const pool=poolOf();
+  $('#nav').innerHTML=genBox()+(sec==='course'?LV.map((v,i)=>`<div class="lv">${i+1}. ${v.n} · ${v.e}</div>`+pool.filter(l=>l.lv===i).map(btn).join('')).join(''):`<div class="lv">회의 롤플레이</div>`+pool.map(btn).join(''));
+  function btn(l){return`<button data-id="${l.id}" class="${l===cur?'on':''} ${done[l.id]?'done':''}"><span class="dot">${done[l.id]?'✓':''}</span>${l.gen?'✨ ':''}${esc(l.t)}</button>`}
 }
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hush();cur=L.find(l=>l.id===b.dataset.id);tab='dlg';renderNav();renderLesson();drawMap();if(innerWidth<900)$('#panel').scrollIntoView({behavior:'smooth'})});
-function renderLesson(){const l=cur,pool=sec==='course'?CL:ML,i=pool.indexOf(l);
+$('#nav').addEventListener('click',e=>{if(e.target.id==='gGo'){genLesson();return}const b=e.target.closest('button[data-id]');if(!b)return;hush();cur=[...L,...G].find(l=>l.id===b.dataset.id);tab='dlg';renderNav();renderLesson();drawMap();if(innerWidth<900)$('#panel').scrollIntoView({behavior:'smooth'})});
+function renderLesson(){const l=cur,pool=poolOf(),i=pool.indexOf(l);
   $('#panel').innerHTML=`<span class="chip">${l.tr==='m'?'회의 롤플레이':`Level ${l.lv+1} · ${LV[l.lv].n} — ${LV[l.lv].e}`}</span>
   <h2>${esc(l.t)}</h2><p class="en">${esc(l.en)}</p><div class="scene">${esc(l.scene)}</div>
   <div class="tabs" role="tablist">${[['dlg','① 대화 듣기'],['key','② 핵심 표현'],['rp','③ Claude와 롤플레이']].map(([k,n])=>`<button role="tab" data-tab="${k}" class="${tab===k?'on':''}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>
   <div id="body"></div>
-  <div class="bar" style="margin-top:22px"><button class="b ${done[l.id]?'on':''}" id="mk">${done[l.id]?'✓ 완료한 레슨':'이 레슨 완료 표시'}</button>${i<pool.length-1?`<button class="b" id="nx">다음 레슨 →</button>`:''}</div>
-  <p class="note">대화 속 인물·회사·금액은 연습용 예시입니다.</p>`;
+  <div class="bar" style="margin-top:22px"><button class="b ${done[l.id]?'on':''}" id="mk">${done[l.id]?'✓ 완료한 레슨':'이 레슨 완료 표시'}</button>${i<pool.length-1?`<button class="b" id="nx">다음 레슨 →</button>`:''}${S?`<button class="b p" id="gNext" ${gBusy?'disabled':''}>${gBusy?'Claude가 만드는 중…':'✨ 다음 레슨 새로 만들기'}</button>`:''}${l.gen?'<button class="b s" id="gDel">이 레슨 삭제</button>':''}</div>
+  <p class="note">대화 속 인물·회사·금액은 연습용 예시입니다.${l.gen?' ✨ Claude가 만든 레슨입니다. 이 브라우저에 저장되며, 음성은 Claude 음성(없으면 기기 음성)으로 나옵니다.':''}</p>`;
   body();
 }
 function body(){const l=cur,b=$('#body');
@@ -848,7 +959,9 @@ function body(){const l=cur,b=$('#body');
 $('#panel').addEventListener('click',e=>{const t=e.target,l=cur;
   const tb=t.closest('[data-tab]');if(tb){hush();tab=tb.dataset.tab;renderLesson();return}
   if(t.id==='mk'){done[l.id]=!done[l.id];store.set('hbi-done',done);render();return}
-  if(t.id==='nx'){const pool=sec==='course'?CL:ML;hush();cur=pool[pool.indexOf(l)+1];tab='dlg';render();$('#panel').scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='gNext'){genLesson(l.tr==='c'?l.lv:null);return}
+  if(t.id==='gDel'){delGen(l);return}
+  if(t.id==='nx'){const pool=poolOf();hush();cur=pool[pool.indexOf(l)+1];tab='dlg';render();$('#panel').scrollIntoView({behavior:'smooth'});return}
   if(t.id==='vtest'){say([{text:'Hello Jay. Sound check. Welcome to Dhaka.',v:'rounded'}]);return}
   if(t.id==='pa'){say(l.lines.map(x=>({text:x.en,v:voiceFor(x.s,l),id:x.id})));return}
   if(t.id==='pk'){say(l.keys.map(([e])=>({text:clean(e)})));return}
@@ -941,19 +1054,20 @@ function renderMeetTop(){
 function renderWords(){
   $('#other').innerHTML=`<div class="card"><h2>필수 단어</h2><p class="en">사업군과 실무 분야별 핵심 용어입니다. 카드 모드를 켜면 영어를 가린 채 한국어만 보고 떠올려 볼 수 있습니다.</p>
   <div class="bar" style="margin-top:16px"><input type="search" id="vq" placeholder="단어 검색 (영어·한국어)" value="${esc(vq)}" aria-label="단어 검색" style="flex:1;min-width:200px">
-   <button class="b ${vcard?'on':''}" id="vcard">카드 모드</button><button class="b" id="vplay">▶ 이 분야 전체 듣기</button></div>
+   <button class="b ${vcard?'on':''}" id="vcard">카드 모드</button><button class="b" id="vplay">▶ 이 분야 전체 듣기</button>${S?`<button class="b p" id="vmore" ${wBusy?'disabled':''}>${wBusy?'만드는 중…':'✨ 이 분야 단어 10개 더'}</button>`:''}</div>
   <div class="pills" id="vcats">${V.map((v,i)=>`<button data-c="${i}" class="${i===vcat&&!vq?'on':''}">${esc(v.c)} <span style="opacity:.7">${v.w.length}</span></button>`).join('')}</div>
   <div id="vlist" class="${vcard?'cardmode':''}"></div></div>`;
   wordsList();
 }
 function wordsList(){const q=vq.trim().toLowerCase();
   const rows=q?V.flatMap(v=>v.w.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>[...w,v.c])):V[vcat].w;
-  $('#vlist').innerHTML=rows.length?rows.map(([e,k,x,c])=>`<div class="w"><div><div class="t">${esc(e)}</div><div>${esc(k)}${x?` <span class="x">· ${esc(x)}</span>`:''}${c?` <span class="x">· ${esc(c)}</span>`:''}</div></div><button class="ic" data-play="${esc(e.replace(/\//g,','))}" aria-label="듣기">▶</button></div>`).join(''):'<p class="empty">찾는 단어가 없습니다.</p>';
+  $('#vlist').innerHTML=rows.length?rows.map(([e,k,x,c])=>`<div class="w"><div><div class="t">${GWS.has(e)?'✨ ':''}${esc(e)}</div><div>${esc(k)}${x?` <span class="x">· ${esc(x)}</span>`:''}${c?` <span class="x">· ${esc(c)}</span>`:''}</div></div><button class="ic" data-play="${esc(e.replace(/\//g,','))}" aria-label="듣기">▶</button></div>`).join(''):'<p class="empty">찾는 단어가 없습니다.</p>';
 }
 $('#other').addEventListener('input',e=>{if(e.target.id==='vq'){vq=e.target.value;wordsList();document.querySelectorAll('#vcats button').forEach((b,i)=>b.classList.toggle('on',!vq&&i===vcat))}});
 $('#other').addEventListener('click',e=>{const t=e.target;
   const c=t.closest('[data-c]');if(c){vcat=+c.dataset.c;vq='';const q=$('#vq');if(q)q.value='';document.querySelectorAll('#vcats button').forEach((b,i)=>b.classList.toggle('on',i===vcat));wordsList();return}
   if(t.id==='vcard'){vcard=!vcard;t.classList.toggle('on',vcard);$('#vlist').classList.toggle('cardmode',vcard);return}
+  if(t.id==='vmore'){moreWords();return}
   if(t.id==='vplay'){say(V[vcat].w.map(([e])=>({text:e.replace(/\//g,',')})));return}
   const w=t.closest('.cardmode .w .t');if(w){w.closest('.w').classList.add('open');return}
   const r=t.closest('[data-r]');if(r){rsel=+r.dataset.r;renderRecipe();return}
@@ -1030,7 +1144,7 @@ const KB=[
 <li><b>KOTRA 다카 무역관·주방글라데시 한국대사관</b>: 한국 기업 지원, 현지 정보</li><li><b>현지 법무·회계법인</b>: 설립 대행, 세무 일정표, 노무 규정 검토</li></ul>
 <p class="note">출처: <a href="https://taxsummaries.pwc.com/bangladesh/corporate/taxes-on-corporate-income">PwC 법인세(2026.7 검토)</a> · <a href="https://taxsummaries.pwc.com/bangladesh/corporate/withholding-taxes">PwC 원천세</a> · <a href="https://www.wtwco.com/en-sa/insights/2026/03/bangladesh-new-mandate-for-provident-funds-for-large-employers">WTW 노동법 개정(2026.3)</a> · <a href="https://www.tbsnews.net/node/1289476">TBS 노조 20인</a> · <a href="https://en.prothomalo.com/bangladesh/5al6bw0goi">Prothom Alo 최저임금 Tk 17,000</a> · <a href="https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years">Financial Express LDC 연기</a> · <a href="https://www.aljazeera.com/news/2026/2/13/bangladesh-election-results-2026-who-won-who-lost-whats-next">Al Jazeera 총선</a> · <a href="https://bida.gov.bd/details/there-any-restriction-employ-foreign-workers-any-investment-project-and-commercial-office-can-these-ratios-be-changed">BIDA 외국인 고용 비율</a> · <a href="https://bepza.gov.bd/why-bepza">BEPZA</a> · <a href="https://thefinancialexpress.com.bd/economy/exchange-rate-down-as-dollar-demand-ebbs">환율</a></p>`]];
 function renderKB(){
-  $('#other').innerHTML=`<div class="warn" style="margin-top:0;margin-bottom:18px">2026년 12월 공개 자료를 요약한 학습용 자료입니다. 법령·세율·임금은 자주 바뀌니, 실제 집행 전에는 반드시 현지 법무·회계법인의 확인을 받으세요.</div>
+  $('#other').innerHTML=qaCard()+`<div class="warn" style="margin-top:0;margin-bottom:18px">2026년 12월 공개 자료를 요약한 학습용 자료입니다. 법령·세율·임금은 자주 바뀌니, 실제 집행 전에는 반드시 현지 법무·회계법인의 확인을 받으세요.</div>
   <div class="kb"><div class="toc">${KB.map(([id,t])=>`<a href="#bangladesh" data-k="${id}">${esc(t)}</a>`).join('')}</div>
   <div>${KB.map(([id,t,h])=>`<article class="card art" id="kb-${id}"><h2>${esc(t)}</h2>${h}</article>`).join('')}</div></div>`;
   document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('kb-'+a.dataset.k).scrollIntoView({behavior:'smooth'})}));
@@ -1198,14 +1312,131 @@ $('#other').addEventListener('click',e=>{if(sec!=='schedule')return;const t=e.ta
 $('#other').addEventListener('change',e=>{const a=e.target.closest('[data-act]');if(a){actSel[+a.dataset.act]=a.checked;const b=$('#calAct');if(b)b.disabled=wbusy||!Object.values(actSel).some(Boolean)}});
 $('#other').addEventListener('input',e=>{if(sec==='schedule'&&e.target.closest('#recCard'))grab()});
 
+/* ================= GROWING CONTENT: Claude-made lessons, words, scripts and Q&A (saved in this browser) ================= */
+const G=[];let GEN=store.get('hbi-gen',[]),gBusy=false;
+const poolOf=()=>sec==='course'?[...CL,...G.filter(l=>l.tr==='c')]:[...ML,...G.filter(l=>l.tr==='m')];
+function genToL(o){return{...o,gen:true,id:'g'+o.uid,lines:o.lines.map((x,j)=>({s:x[0],en:x[1],ko:x[2],id:'g'+o.uid+'-'+j})),keys:o.keys}}
+GEN.forEach(o=>{try{G.push(genToL(o))}catch(e){}});
+const IDEAS=['수입 원자재 품질 클레임','현지 공급업체 단가 협상','신규 직원 오리엔테이션','발전기·정전 대응','라마단 근무 일정 조정','이드 보너스 지급 안내','공장 부지 임대 계약','전기 인입 신청(DESCO)','물류사와 운임 협상','현지 회계법인 감사 킥오프','바이어 샘플 승인','태양광 지붕 설치 현장 점검','건설 하도급 공정 회의','유통 채널 신규 대리점 미팅','은행 운전자금 대출 상담','환경 인증(DoE) 상담','노조 대표와 면담','근로자 고충 처리','한국 본사 화상 보고','현지 언론 인터뷰','KOTRA 무역관 미팅','투자자 공장 방문 안내','수출 선적 서류 확인','보험사와 화재보험 갱신'];
+function genBox(){if(!S)return'';const c=sec==='course';
+  return`<div class="genbox"><b>✨ 새 레슨 만들기</b>${c?`<select id="gLv" aria-label="레벨">${LV.map((v,i)=>`<option value="${i}" ${cur&&cur.lv===i?'selected':''}>${i+1}. ${v.n}</option>`).join('')}</select>`:''}
+   <input id="gTopic" placeholder="상황 (비우면 Claude가 골라요)" maxlength="80"><button class="b p s" id="gGo" ${gBusy?'disabled':''}>${gBusy?'만드는 중…':'만들기'}</button>
+   <span class="note" style="margin:0">${G.filter(l=>l.tr===(c?'c':'m')).length}개 추가됨</span></div>`}
+async function genLesson(lvArg){if(!S||gBusy)return;const c=sec==='course';
+  const lv=c?(lvArg!=null&&lvArg!==undefined?lvArg:+($('#gLv')?.value||0)):(cur?cur.lv:3);
+  let topic=($('#gTopic')?.value||'').trim();const have=poolOf().map(l=>l.t);
+  if(!topic){const left=IDEAS.filter(x=>!have.some(h=>h.includes(x.slice(0,4))));topic=(left.length?left:IDEAS)[Math.floor(Math.random()*(left.length||IDEAS.length))]}
+  gBusy=true;renderNav();renderLesson();toast('Claude가 새 레슨을 만들고 있어요 (10~20초)');
+  try{const r=await S.json(`You write English lessons for a Korean business-English course. The learner is ${ME}. Write ONE new ${c?'conversation':'meeting'} lesson.
+Situation (Korean, from the learner): ${topic}
+Level: ${LV[lv].e} - use ${LV[lv].g}.
+${c?'A two-person dialogue between the learner (speaker "A") and ONE local partner.':'A meeting the learner chairs or leads (speaker "A") with one to three other people; give each person a short name.'}
+Do not repeat these existing lessons: ${have.join(', ')}.
+Realistic for Bangladesh in 2026 (taka, Dhaka, Chittagong, BIDA, NBR etc.), but invent no laws, tax rates or official numbers; keep any numbers as clear examples. The learner always acts with integrity (no bribes).
+Return JSON only: {"t":"short Korean title","en":"short English title","who":"partner name (or Korean group label for a meeting)","ai":"one English sentence describing who Claude plays in a later role-play, their job and attitude${c?'':'; for several people add: Speak as one of them each turn and start the reply with the speaker name'}","scene":"one or two Korean sentences of the scene","goal":"Korean mission for the learner, 3 concrete actions joined with commas","lines":[{"s":"A or the partner name","en":"English line","ko":"natural Korean translation"}],"keys":[{"en":"key English expression","ko":"Korean meaning"}]}
+lines: 10 to 12 turns, A speaks about half of them, each line under 30 words. keys: exactly 5 useful expressions taken from the lines.`);
+    const ln=(Array.isArray(r&&r.lines)?r.lines:[]).filter(x=>x&&x.en).map(x=>{let sp=String(x.s||'A').trim();if(/^(a|me|jay|jay kim|learner)$/i.test(sp))sp='A';return[sp,String(x.en),String(x.ko||'')]});
+    if(ln.length<4)throw new Error('short');
+    const o={uid:Date.now().toString(36),tr:c?'c':'m',lv,t:String(r.t||topic),en:String(r.en||''),who:String(r.who||'Partner'),ai:String(r.ai||'a local business partner'),scene:String(r.scene||topic),goal:String(r.goal||''),lines:ln,
+      keys:(Array.isArray(r.keys)?r.keys:[]).filter(k=>k&&k.en).slice(0,6).map(k=>[String(k.en),String(k.ko||'')])};
+    GEN.push(o);store.set('hbi-gen',GEN);const l=genToL(o);G.push(l);cur=l;tab='dlg';toast('새 레슨이 추가됐어요: '+o.t)}
+  catch(e){toast('레슨을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  gBusy=false;if(sec==='course'||sec==='meeting'){renderNav();renderLesson();drawMap()}}
+function delGen(l){if(!confirm('이 레슨을 삭제할까요? ('+l.t+')'))return;GEN=GEN.filter(o=>'g'+o.uid!==l.id);store.set('hbi-gen',GEN);const i=G.indexOf(l);if(i>=0)G.splice(i,1);delete done[l.id];store.set('hbi-done',done);cur=poolOf()[0];render()}
+
+/* more words per category */
+let GW=store.get('hbi-genw',{}),wBusy=false;const GWS=new Set();
+V.forEach(v=>{(GW[v.c]||[]).forEach(w=>{if(w&&w[0]&&!v.w.some(x=>x[0].toLowerCase()===w[0].toLowerCase())){v.w.push([w[0],w[1]||'',w[2]||'']);GWS.add(w[0])}})});
+async function moreWords(){if(!S||wBusy)return;const v=V[vcat];wBusy=true;const b=$('#vmore');if(b){b.disabled=true;b.textContent='만드는 중…'}
+  try{const r=await S.json(`Korean managers are learning business English for running a new subsidiary in Bangladesh (${ME}). Category (Korean): ${v.c}.
+They already know: ${v.w.map(w=>w[0]).join('; ')}.
+Give 10 NEW, different, genuinely useful English words or short phrases for this category, as used in Bangladesh business in 2026. No invented laws or numbers.
+Return JSON only: {"words":[{"en":"English term","ko":"Korean meaning","note":"short Korean note: when or how it is used"}]}`);
+    const add=(Array.isArray(r&&r.words)?r.words:[]).filter(w=>w&&w.en&&!v.w.some(x=>x[0].toLowerCase()===String(w.en).toLowerCase())).slice(0,12).map(w=>[String(w.en),String(w.ko||''),String(w.note||'')]);
+    if(!add.length)throw new Error('none');
+    add.forEach(w=>{v.w.push(w);GWS.add(w[0])});GW[v.c]=(GW[v.c]||[]).concat(add);store.set('hbi-genw',GW);toast(`${v.c}: 단어 ${add.length}개 추가`)}
+  catch(e){toast('단어를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  wBusy=false;if(sec==='words')renderWords()}
+
+/* ================= VIDEO LEARNING ================= */
+const VT=[
+ {k:'meet',n:'회의 영어',q:'business English meetings phrases lesson'},
+ {k:'nego',n:'협상 영어',q:'business English negotiation phrases'},
+ {k:'pitch',n:'투자 피치·발표',q:'how to pitch to investors presentation English'},
+ {k:'bd',n:'방글라데시 경제',q:'Bangladesh economy explained 2026'},
+ {k:'rmg',n:'봉제·RMG 산업',q:'Bangladesh garment industry factory documentary'},
+ {k:'accent',n:'남아시아 영어 듣기',q:'Indian Bangladeshi English accent listening practice business'}];
+const VS=[
+ {k:'pitch',n:'투자자 1분 피치',p:'a one-minute pitch of HBI Bangladesh to a foreign investor: what we do, why Bangladesh now, the numbers to watch, risks and how we manage them, the ask'},
+ {k:'brief',n:'주간 경영 브리핑',p:'a Monday morning management briefing to the local team: last week results, this week priorities, one safety reminder, thanks'},
+ {k:'safety',n:'공장 아침 조회',p:'a short morning talk to factory workers about safety, attendance and quality, simple and warm'},
+ {k:'bank',n:'은행 미팅 오프닝',p:'opening remarks at a meeting with a bank relationship manager about an account, trade finance and remittances'},
+ {k:'buyer',n:'바이어 회사 소개',p:'a company introduction to a European buyer: capacity, compliance, quality system, lead times'},
+ {k:'board',n:'이사회 보고',p:'a short quarterly board update: results against budget, key issues, decisions needed'}];
+let vTopic='meet',vids={},vUn=null,vsSel='pitch',vsBusy=false,SCR=store.get('hbi-gens',[]);
+function watchVids(){if(!M)return;if(vUn)vUn();const T0=VT.find(t=>t.k===vTopic),key=vTopic;vids[key]=vids[key]||{items:null,err:null};
+  vUn=M.watchTool(FC,'firecrawl_search',{query:'site:youtube.com '+T0.q,objective:'Find English-learning and Bangladesh business videos for a Korean company training app.',sources:['web'],limit:10},ev=>{
+   const st=vids[key];if(ev.type==='data'){const d=(ev.result.payload||{}).data||{};st.items=(d.web||[]).filter(x=>x&&x.title&&/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test((()=>{try{return new URL(x.url).hostname}catch(e){return''}})()));st.err=null}else{st.err=ev.error}
+   if(sec==='video')vidList()},{cache:{staleTime:24*3600000,gcTime:7*24*3600000}})}
+function renderVideo(){const T0=VT.find(t=>t.k===vTopic);
+  $('#other').innerHTML=`<div class="card"><h2>영상 학습</h2><p class="en">주제를 고르면 유튜브에서 관련 영상을 찾아 줍니다. 영상은 새 창에서 열립니다. 아래 쉐도잉 스크립트로 듣고 따라 말하기도 연습하세요.</p>
+   <div class="pills" style="margin-top:14px">${VT.map(t=>`<button data-vt="${t.k}" class="${t.k===vTopic?'on':''}">${esc(t.n)}</button>`).join('')}</div>
+   <div id="vItems" style="margin-top:14px"></div>
+   <p class="note"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(T0.q)}" target="_blank" rel="noopener">유튜브에서 "${esc(T0.n)}" 직접 검색 ↗</a></p></div>
+  <div class="card" style="margin-top:18px"><h2>✨ 쉐도잉 스크립트</h2><p class="en">Claude가 실무 상황의 짧은 영어 스피치를 새로 써 줍니다. 한 문장씩 듣고 따라 말해 보세요. 누를 때마다 새 스크립트가 쌓입니다.</p>
+   <div class="pills" style="margin-top:12px">${VS.map(t=>`<button data-vs="${t.k}" class="${t.k===vsSel?'on':''}">${esc(t.n)}</button>`).join('')}</div>
+   <div class="bar" style="margin-top:12px">${S?`<button class="b p" id="vsGo" ${vsBusy?'disabled':''}>${vsBusy?'만드는 중…':'✨ 새 스크립트 만들기'}</button>`:'<span class="empty">claude.ai에서 열면 Claude가 스크립트를 만들어 줍니다.</span>'}<span class="note" style="margin:0">저장된 스크립트 ${SCR.length}개</span></div>
+   <div id="vsList"></div></div>`;
+  if(M&&!vUn)watchVids();vidList();scrList()}
+function vidList(){const b=$('#vItems');if(!b)return;const st=vids[vTopic];
+  if(!M){b.innerHTML='<p class="empty">claude.ai에서 열면 Firecrawl 검색으로 최신 영상을 찾아 줍니다. 지금은 아래 직접 검색 링크를 이용하세요.</p>';return}
+  if(!st||(!st.items&&!st.err)){b.innerHTML='<p class="empty">영상을 찾는 중…</p>';return}
+  if(st.err&&!st.items){b.innerHTML=`<p class="empty">${esc(errMsg(st.err,FC))}</p>`;return}
+  b.innerHTML=st.items.length?`<div class="grid">${st.items.map(x=>{const u=safeUrl(x.url);return u?`<a class="tool" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="cat">▶ YouTube</span><h3 style="font-size:16px">${esc(clip(x.title,90))}</h3><p>${esc(clip(x.description||x.snippet||'',140))}</p></a>`:''}).join('')}</div>`:'<p class="empty">찾은 영상이 없습니다. 직접 검색 링크를 이용하세요.</p>'}
+function scrList(){const b=$('#vsList');if(!b)return;const a=x=>Array.isArray(x)?x:[];
+  b.innerHTML=SCR.length?SCR.slice().reverse().map((o,n)=>{const i=SCR.length-1-n;return`<div class="grp" style="margin-top:16px"><div class="bar" style="justify-content:space-between"><h3 style="margin:0">${esc(o.title)}</h3><span><button class="b s" data-vsp="${i}">▶ 전체 듣기</button> <button class="b s" data-vstop>■</button> <button class="b s" data-vsd="${i}">삭제</button></span></div>
+   <p class="note" style="margin:4px 0 8px">${esc(o.type)} · ${esc(o.d)}</p>${a(o.lines).map(x=>`<div class="kx"><div><div class="t">${esc(x.en)}</div><div class="k">${esc(x.ko)}</div></div><button class="ic" data-play="${esc(x.en)}" aria-label="듣기">▶</button></div>`).join('')}
+   ${a(o.keys).length?`<p class="note" style="margin-top:8px"><b>핵심 표현:</b> ${a(o.keys).map(k=>esc(k.en)+' ('+esc(k.ko)+')').join(' · ')}</p>`:''}</div>`}).join(''):'<p class="empty">아직 스크립트가 없습니다. 위에서 종류를 고르고 만들어 보세요.</p>'}
+async function genScript(){if(!S||vsBusy)return;const T0=VS.find(t=>t.k===vsSel);vsBusy=true;renderVideo();
+  try{const r=await S.json(`Write a short English speaking script for shadowing practice. Speaker: ${ME}. Script: ${T0.p}. 8 to 10 sentences, natural spoken business English (B2), each under 25 words, numbers only as clear examples, no invented laws or official figures.${SCR.filter(o=>o.k===T0.k).length?' Make it different from earlier versions; vary the details.':''}
+Return JSON only: {"title":"short Korean title","lines":[{"en":"sentence","ko":"natural Korean translation"}],"keys":[{"en":"key expression","ko":"Korean meaning"}]} with 4 keys.`);
+    const lines=(Array.isArray(r&&r.lines)?r.lines:[]).filter(x=>x&&x.en).map(x=>({en:String(x.en),ko:String(x.ko||'')}));if(lines.length<3)throw new Error('short');
+    SCR.push({k:T0.k,type:T0.n,title:String(r.title||T0.n),d:new Date().toLocaleDateString(),lines,keys:(Array.isArray(r.keys)?r.keys:[]).filter(k=>k&&k.en).map(k=>({en:String(k.en),ko:String(k.ko||'')}))});
+    if(SCR.length>30)SCR=SCR.slice(-30);store.set('hbi-gens',SCR)}
+  catch(e){toast('스크립트를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  vsBusy=false;if(sec==='video')renderVideo()}
+document.addEventListener('click',e=>{if(sec!=='video')return;const t=e.target;
+  const vt=t.closest('[data-vt]');if(vt){vTopic=vt.dataset.vt;renderVideo();watchVids();vidList();return}
+  const vs=t.closest('[data-vs]');if(vs){vsSel=vs.dataset.vs;document.querySelectorAll('[data-vs]').forEach(b=>b.classList.toggle('on',b===vs));return}
+  if(t.id==='vsGo'){genScript();return}
+  if(t.closest('[data-vstop]')){hush();return}
+  const vp=t.closest('[data-vsp]');if(vp){const o=SCR[+vp.dataset.vsp];if(o)say(o.lines.map(x=>({text:x.en,v:'airy'})));return}
+  const vd=t.closest('[data-vsd]');if(vd){SCR.splice(+vd.dataset.vsd,1);store.set('hbi-gens',SCR);scrList()}});
+
+/* ================= ASK ABOUT BANGLADESH (KB Q&A) ================= */
+let QA=store.get('hbi-kbqa',[]),qBusy=false;
+function qaCard(){return`<div class="card" id="qaCard" style="margin-bottom:18px"><h2 style="margin-top:0">✨ Claude에게 질문하기</h2><p class="en">아래 자료를 바탕으로 Claude가 쉽게 설명해 줍니다. 질문과 답은 계속 쌓입니다.</p>
+  ${S?`<div class="bar" style="margin-top:12px"><input id="qIn" placeholder="예: 배당 송금 전에 꼭 챙길 서류는?" style="flex:1;min-width:200px" maxlength="300"><button class="b p" id="qGo" ${qBusy?'disabled':''}>${qBusy?'답변 중…':'질문'}</button></div>`:'<p class="empty">claude.ai에서 열면 Claude에게 질문할 수 있습니다.</p>'}
+  ${QA.slice().reverse().slice(0,8).map(q=>`<div class="act" style="display:block;margin-top:12px"><b>Q. ${esc(q.q)}</b><div style="margin-top:4px;white-space:pre-wrap">${esc(q.a)}</div>${q.en?`<div class="kx" style="margin-top:6px"><div><div class="t">${esc(q.en)}</div><div class="k">현지 담당자에게 이렇게 물어보세요</div></div><button class="ic" data-play="${esc(q.en)}" aria-label="듣기">▶</button></div>`:''}</div>`).join('')}</div>`}
+async function askKB(){const i=$('#qIn'),q=(i&&i.value||'').trim();if(!S||qBusy||!q)return;qBusy=true;$('#qaCard').outerHTML=qaCard();
+  const ctx=KB.map(([,t,h])=>t+': '+h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')).join('\n').slice(0,14000);
+  try{const r=await S.json(`You are a mentor for the Korean country manager of HBI Bangladesh (${ME}). Answer his question in plain, easy Korean for executives, 3 to 6 short sentences or bullets. Use the reference notes below first; if the notes do not cover it, say what is generally true and clearly say it must be checked with a local lawyer, accountant or bank. Never invent exact rates, deadlines or law numbers that are not in the notes.
+Reference notes (Dec 2026):\n${ctx}\n\nQuestion: ${q}
+Return JSON only: {"a":"Korean answer","en":"one English sentence he can use to ask a local expert about this"}`);
+    QA.push({q,a:String(r&&r.a||''),en:String(r&&r.en||'')});if(QA.length>30)QA=QA.slice(-30);store.set('hbi-kbqa',QA)}
+  catch(e){toast('답변을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  qBusy=false;const c=$('#qaCard');if(c&&sec==='bangladesh')c.outerHTML=qaCard()}
+document.addEventListener('click',e=>{if(sec==='bangladesh'&&e.target.id==='qGo')askKB()});
+document.addEventListener('keydown',e=>{if(sec==='bangladesh'&&e.target.id==='qIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();askKB()}});
+
 /* ================= START ================= */
 {const h=location.hash.slice(1);sec=SECS.includes(h)?h:'home'}
 render();
 window.__hbiState=()=>({res:ttsRes,tts:T?'claude':'none',ttsState:ttsSt,ss:!!window.speechSynthesis});
 cu('tts').then(t=>{ttsRes=true;if(!t)return;T=t;const vm=document.getElementById('vm');if(vm)vm.textContent='🔊 '+voiceMode();T.onState(({state,reason})=>{ttsSt=state+(reason?':'+reason:'')});T.onLine(({id})=>mark(id||null));T.onState(({state})=>{if(state==='idle')mark(null)})});
-cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe();if(sec==='news')briefCard();if(sec==='schedule')recCard()});
+cu('sample').then(s=>{S=s;if(sec==='course'||sec==='meeting'){renderNav();renderLesson()}if(sec==='words'||sec==='video'||sec==='bangladesh')render();if(sec==='ai-tools')renderRecipe();if(sec==='news')briefCard();if(sec==='schedule')recCard()});
 cu('dictation').then(d=>{D=d;if(D)micInit();if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='schedule')recCard()});
-cu('mcp').then(m=>{M=m;if(sec==='schedule')renderSched();if(sec==='news')renderNews()});
+cu('mcp').then(m=>{M=m;if(sec==='schedule')renderSched();if(sec==='video')renderVideo();if(sec==='news')renderNews()});
 }
 </script>
 </body>
