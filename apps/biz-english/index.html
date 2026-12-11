@@ -138,7 +138,7 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px 
   <div class="fig" aria-label="회화 코스 레벨 진행 지도"><svg id="mapsvg"></svg></div>
 </header>
 <div class="secs" id="secs">
-  <a href="#home">아카데미 홈</a><a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a><a href="#schedule">일정·회의록</a>
+  <a href="#home">아카데미 홈</a><a href="#news">실시간 동향</a><a href="#course">회화 코스</a><a href="#meeting">회의 영어</a><a href="#words">필수 단어</a><a href="#bangladesh">방글라데시 지식</a><a href="#ai-tools">AI 업무 도구</a><a href="#schedule">일정·회의록</a>
 </div>
 <div class="wrap">
   <div id="meetTop"></div>
@@ -607,7 +607,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done=store.get('hbi-done',{}),pref=store.get('hbi-pref',{ko:true,hide:false,rate:1,auto:true});
 const savePref=()=>store.set('hbi-pref',pref);
-const SECS=['home','course','meeting','words','bangladesh','ai-tools','schedule'];
+const SECS=['home','news','course','meeting','words','bangladesh','ai-tools','schedule'];
 let sec='course',cur=CL.find(l=>!done[l.id])||CL[0],tab='dlg',T=null,S=null,D=null,chats={},evals={},busy=false,nowId=null;
 let vcat=0,vq='',vcard=false,rsel=0,rout={},rbusy=false;
 const cu=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -696,9 +696,63 @@ svg.addEventListener('click',e=>{const g=e.target.closest('.stop');if(g)stopGo(g
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.stop');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stopGo(g)}});
 
 
+
+/* ================= LIVE NEWS (Firecrawl search via the viewer's connector) ================= */
+const FC='Firecrawl';
+const TOPICS=[
+ {k:'econ',n:'경제·환율',q:'Bangladesh economy taka exchange rate Bangladesh Bank'},
+ {k:'labour',n:'노무·봉제',q:'Bangladesh garment workers wage labour law'},
+ {k:'tax',n:'세무·규제',q:'Bangladesh NBR tax VAT regulation business'},
+ {k:'invest',n:'투자·BIDA',q:'Bangladesh BIDA foreign direct investment'},
+ {k:'energy',n:'에너지·인프라',q:'Bangladesh power energy infrastructure project'},
+ {k:'korea',n:'한국·방글라데시',q:'Korea Bangladesh trade investment company'}];
+let nTopic='econ',nRange='qdr:w',news={},nUn=null,brief={},bBusy=false;
+const clip=(t,n)=>{t=String(t||'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/gm,'').replace(/[*_>`]/g,'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n)+'…':t};
+function watchNews(){if(!M)return;if(nUn)nUn();const T0=TOPICS.find(t=>t.k===nTopic),key=nTopic+nRange;news[key]=news[key]||{items:null,err:null,at:null};
+  nUn=M.watchTool(FC,'firecrawl_search',{query:T0.q,objective:'Show the latest Bangladesh business news in an in-house training app for a company opening a Bangladesh subsidiary.',sources:['news'],limit:8,tbs:nRange},ev=>{
+   const st=news[key];if(ev.type==='data'){const d=(ev.result.payload||{}).data||{};st.items=(d.news||d.web||[]).filter(x=>x&&x.title);st.err=null;st.at=ev.result.cache?ev.result.cache.storedAt:Date.now()}else{st.err=ev.error;if(!st.items)st.items=null}
+   if(sec==='news')newsList()},{cache:{staleTime:30*60000,gcTime:6*3600000}})}
+function renderNews(){
+  $('#other').innerHTML=`<div class="card"><div class="bar" style="justify-content:space-between"><div><h2 style="margin:0">실시간 동향</h2><p class="en" style="margin:4px 0 0">열 때마다 최신 뉴스를 불러옵니다 (30분마다 새로 받음). 주제를 고르고, Claude 브리핑으로 사장단 보고용 요약을 만드세요.</p></div>
+   <div class="pills"><button data-nr="qdr:d" class="${nRange==='qdr:d'?'on':''}">오늘</button><button data-nr="qdr:w" class="${nRange==='qdr:w'?'on':''}">이번 주</button><button data-nr="qdr:m" class="${nRange==='qdr:m'?'on':''}">이번 달</button><button id="nRe">새로고침</button></div></div>
+   <div class="pills" style="margin-top:14px">${TOPICS.map(t=>`<button data-nt="${t.k}" class="${t.k===nTopic?'on':''}">${esc(t.n)}</button>`).join('')}</div>
+   <div class="sched" style="margin-top:18px"><div id="nItems"></div><div id="nBrief"></div></div></div>`;
+  if(M&&!nUn)watchNews();newsList();
+}
+function newsList(){const b=$('#nItems');if(!b)return;const st=news[nTopic+nRange];
+  if(!M){b.innerHTML='<p class="empty">claude.ai에서 열면 Firecrawl 검색으로 최신 뉴스를 불러옵니다.</p>';briefCard();return}
+  if(!st||(!st.items&&!st.err)){b.innerHTML='<p class="empty">최신 뉴스를 불러오는 중…</p>';briefCard();return}
+  if(st.err&&!st.items){b.innerHTML=`<p class="empty">${esc(errMsg(st.err,FC))}</p><button class="b s" id="nRe2">다시 시도</button>`;briefCard();return}
+  b.innerHTML=(st.items.length?st.items.map(x=>{const u=safeUrl(x.url);let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(e){}
+   return`<div class="evt" style="display:block"><div class="t">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(clip(x.title,140))}</a>`:esc(clip(x.title,140))}</div><div class="k" style="font-size:13px;color:var(--mute)">${esc(host)}${x.date?' · '+esc(x.date):''}</div><div style="font-size:14px;margin-top:4px">${esc(clip(String(x.snippet||'').replace(/^#.*$/gm,''),220))}</div></div>`}).join(''):'<p class="empty">이 기간에는 기사가 없습니다. 기간을 넓혀 보세요.</p>')+
+   (st.err?`<p class="note">${esc(errMsg(st.err,FC))} (마지막으로 받은 목록 표시 중)</p>`:'')+(st.at?`<p class="note">불러온 시각 ${esc(new Date(st.at).toLocaleString())} · 출처: 각 언론사</p>`:'');
+  briefCard()}
+function briefCard(){const c=$('#nBrief');if(!c)return;const key=nTopic+nRange,o=brief[key],st=news[key],has=st&&st.items&&st.items.length;
+  const a=x=>Array.isArray(x)?x:[];
+  c.innerHTML=`<div class="card" style="background:var(--soft)"><h3 style="margin-top:0">Claude 브리핑</h3>
+   ${!S?'<p class="empty">claude.ai에서 열면 Claude가 뉴스를 요약해 줍니다.</p>':`<button class="b p" id="nBr" ${!has||bBusy?'disabled':''}>${bBusy?'요약 중…':o?'다시 요약':'이 뉴스로 브리핑 만들기'}</button>`}
+   ${o?`<h3>핵심 3줄</h3><ul>${a(o.points).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>HBI에 미치는 영향</h3><p>${esc(o.impact||'')}</p>
+    <h3>사장단 보고 한 문장</h3><p><b>${esc(o.oneliner||'')}</b></p>
+    ${a(o.english).length?`<h3>이 주제 영어 표현</h3>${a(o.english).map(x=>`<div class="kx"><div><div class="t">${esc(x.en)}</div><div class="k">${esc(x.ko)}</div></div><button class="ic" data-play="${esc(x.en)}" aria-label="듣기">▶</button></div>`).join('')}`:''}
+    <p class="note">뉴스 요약이므로 수치는 원문 기사로 확인한 뒤 보고서에 쓰세요.</p>`:''}</div>`}
+async function runBrief(){const key=nTopic+nRange,st=news[key];if(!S||!st||!st.items||bBusy)return;bBusy=true;briefCard();
+  const T0=TOPICS.find(t=>t.k===nTopic);
+  const src=st.items.slice(0,8).map((x,i)=>`[${i+1}] ${clip(x.title,160)} (${x.date||''}) - ${clip(x.snippet,300)}`).join('\n');
+  try{const r=await S.json(`You brief the Korean country manager of HBI Bangladesh (a new subsidiary in trading/distribution, manufacturing/assembly, construction-infrastructure-energy and garments/RMG) and his executives and investors. Topic: ${T0.n}. Using ONLY these news items (do not add facts not in them), write in Korean, plain and easy for executives:\n${src}\n\nReturn JSON: {"points":[3 short Korean bullets of what happened, with numbers only if stated],"impact":"2-3 Korean sentences on what it means for HBI's business and costs, and what to watch","oneliner":"one Korean sentence for an executive report","english":[{"en":"useful English sentence for talking about this with Bangladeshi partners","ko":"Korean meaning"},{"en":"...","ko":"..."}]}`);
+   brief[key]=r&&typeof r==='object'?r:null}
+  catch(e){toast('브리핑을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+  bBusy=false;if(sec==='news')briefCard()}
+document.addEventListener('click',e=>{if(sec!=='news')return;const t=e.target;
+  const tb=t.closest('[data-nt]');if(tb){nTopic=tb.dataset.nt;document.querySelectorAll('[data-nt]').forEach(b=>b.classList.toggle('on',b===tb));watchNews();newsList();return}
+  const rb=t.closest('[data-nr]');if(rb){nRange=rb.dataset.nr;document.querySelectorAll('[data-nr]').forEach(b=>b.classList.toggle('on',b===rb));watchNews();newsList();return}
+  if(t.id==='nRe'||t.id==='nRe2'){if(M)M.invalidate(FC,'firecrawl_search').catch(()=>{});watchNews();newsList();return}
+  if(t.id==='nBr'){runBrief()}});
+
 /* ================= ACADEMY HOME ================= */
 /* UPDATES: newest first. The weekly update task adds one entry per run: {d:'YYYY-MM-DD',t:'title',x:'what changed'} */
 const UPDATES=[
+ {d:'2026-12-11',t:'실시간 동향 탭',x:'경제·환율, 노무·봉제, 세무, 투자·BIDA, 에너지, 한국 관련 최신 뉴스를 열 때마다 불러오고, Claude가 사장단 보고용 브리핑으로 요약.'},
  {d:'2026-12-10',t:'한백투자아카데미 개편',x:'아카데미 홈, 4개 학기 과정, 수료증 추가. 모든 대화에 녹음 음성(355문장) 적용. 배당 송금 은행으로 AB Bank(AD 지점) 반영.'},
  {d:'2026-12-10',t:'일정·회의록 연동',x:'Google 캘린더 회의 준비 → Claude 회의록·회고 → Notion "HBI 회의록·회고" 저장.'},
  {d:'2026-12-09',t:'방글라데시 과정 v2',x:'15개 회화 레슨, 회의 영어, 필수 단어, 방글라데시 지식 10개 항목, AI 업무 도구.'}];
@@ -720,6 +774,7 @@ function renderHome(){
   <div class="card hero">${ringSvg(dn/all.length)}<div><h2>${esc(learner)} 님, 환영합니다</h2><p class="en">한백투자아카데미 방글라데시 법인 실무 과정 · 레슨 ${dn} / ${all.length} 이수</p>
     <div class="nm noprint"><label for="lname" class="note" style="margin:0">수료증 이름</label><input id="lname" value="${esc(learner)}" maxlength="40" autocomplete="name"></div></div>
     <div>${nx?`<button class="b p" id="goNext">이어서 학습: ${esc(nx.t)} →</button>`:'<b>모든 레슨을 마쳤습니다 🎓</b>'}</div></div>
+  <a class="card" href="#news" style="display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;border-left:6px solid var(--red)"><div><b style="font-size:18px">📡 지금 방글라데시는? · 실시간 동향</b><div class="en">경제·환율, 노무·봉제, 세무, 투자, 에너지, 한국 관련 최신 뉴스와 Claude 브리핑</div></div><span class="b p">열기 →</span></a>
   <div><h2>정규 과정</h2><div class="terms">${TERMS.map(term).join('')}</div></div>
   <div><h2>특별·교양·실무 과정</h2><div class="terms">
    <div class="term ${mk===ML.length?'done':''}"><span class="no">특별과정</span><h3>회의 영어</h3><p>주간 경영회의 진행, 합작 파트너 회의, 회의 표현집</p><div class="bar2"><i style="width:${mk/ML.length*100}%"></i></div><div class="meta"><span>레슨 ${mk} / ${ML.length}</span><a class="b s" href="#meeting">열기</a></div></div>
@@ -755,7 +810,7 @@ function render(){
   const isL=sec==='course'||sec==='meeting';
   $('#lessons').style.display=isL?'':'none';$('#meetTop').innerHTML='';$('#other').innerHTML='';
   if(isL){const pool=sec==='course'?CL:ML;if(!pool.includes(cur))cur=pool[0];if(sec==='meeting')renderMeetTop();renderNav();renderLesson()}
-  else if(sec==='home')renderHome();else if(sec==='words')renderWords();else if(sec==='bangladesh')renderKB();else if(sec==='schedule'){if(!rec.date)rec.date=ymd(new Date());renderSched()}else renderAI();
+  else if(sec==='home')renderHome();else if(sec==='news')renderNews();else if(sec==='words')renderWords();else if(sec==='bangladesh')renderKB();else if(sec==='schedule'){if(!rec.date)rec.date=ymd(new Date());renderSched()}else renderAI();
 }
 
 /* ================= LESSONS ================= */
@@ -1148,9 +1203,9 @@ $('#other').addEventListener('input',e=>{if(sec==='schedule'&&e.target.closest('
 render();
 window.__hbiState=()=>({res:ttsRes,tts:T?'claude':'none',ttsState:ttsSt,ss:!!window.speechSynthesis});
 cu('tts').then(t=>{ttsRes=true;if(!t)return;T=t;const vm=document.getElementById('vm');if(vm)vm.textContent='🔊 '+voiceMode();T.onState(({state,reason})=>{ttsSt=state+(reason?':'+reason:'')});T.onLine(({id})=>mark(id||null));T.onState(({state})=>{if(state==='idle')mark(null)})});
-cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe();if(sec==='schedule')recCard()});
+cu('sample').then(s=>{S=s;if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='ai-tools')renderRecipe();if(sec==='news')briefCard();if(sec==='schedule')recCard()});
 cu('dictation').then(d=>{D=d;if(D)micInit();if((sec==='course'||sec==='meeting')&&tab==='rp')body();if(sec==='schedule')recCard()});
-cu('mcp').then(m=>{M=m;if(sec==='schedule')renderSched()});
+cu('mcp').then(m=>{M=m;if(sec==='schedule')renderSched();if(sec==='news')renderNews()});
 }
 </script>
 </body>
